@@ -1,0 +1,28 @@
+---
+// Reemplazar con testimonios reales: { texto, nombre, cargo, empresa, foto?: ruta en /public/images/testimonios/ }
+const testimonios: { texto: string; nombre: string; cargo: string; empresa: string; foto?: string }[] = [1, 2, 3].map((n) => ({
+  texto: `[dato pendiente: testimonio ${n}]`, nombre: '[Nombre]', cargo: '[cargo]', empresa: '[empresa o institución], [municipio]',
+}));
+---
+<section class="section">
+  <div class="container-x">
+    <p class="eyebrow reveal">Testimonios</p>
+    <h2 class="reveal mt-3">Lo que dicen nuestros clientes</h2>
+    <ul class="mt-10 grid gap-4 md:grid-cols-3">
+      {testimonios.map((t, i) => (
+        <li class="reveal" style={`--reveal-delay:${i * 80}ms`}>
+          <figure class="flex h-full flex-col rounded-lg border border-border-soft bg-surface-white p-6 sm:p-8">
+            <svg width="32" height="24" viewBox="0 0 32 24" class="text-brand-primary" aria-hidden="true" fill="currentColor"><path d="M0 24V13.5C0 6 4 1 11 0l1 3.5C8.500 4.500 7 6.500 7 9.500h5V24H0Zm19 0V13.500C19 6 23 1 30 0l1 3.500c-3.500 1-5 3-5 6h5V24H19Z"/></svg>
+            <blockquote class="mt-4 flex-1 text-lg leading-relaxed">"{t.texto}"</blockquote>
+            <figcaption class="mt-6 flex items-center gap-4 border-t border-border-soft pt-5">
+              {t.foto
+                ? <img src={t.foto} alt={`Foto de ${t.nombre}`} loading="lazy" width="48" height="48" class="h-12 w-12 rounded-full object-cover" />
+                : <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-surface-alt text-text-muted" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>}
+              <span class="text-sm"><strong class="block text-base">{t.nombre}</strong><span class="text-text-muted">{t.cargo}, {t.empresa}</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import ServiceList from '../ServiceList.astro';
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<section class="section" id="servicios">
+  <div class="container-x">
+    <p class="eyebrow reveal">Qué hacemos</p>
+    <h2 class="reveal mt-3 max-w-3xl">Servicios de construcción e infraestructura</h2>
+    <p class="reveal mt-4 max-w-2xl text-text-muted">Diez especialidades de obra. Cada una tiene su propia página con alcance, tipos de proyecto y lo que incluye.</p>
+    <ServiceList servicios={servicios} class="mt-10" />
+  </div>
+</section>

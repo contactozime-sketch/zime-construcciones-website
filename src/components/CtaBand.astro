@@ -1,0 +1,20 @@
+---
+import { whatsappLink, site } from '../data/site';
+import { hasWhatsapp } from '../lib/contacto';
+interface Props { text?: string; detail?: string; button?: string; message?: string; buttonHref?: string }
+const { text = 'Cuéntenos su proyecto y le enviamos una cotización.', detail, button = 'WhatsApp', message, buttonHref } = Astro.props;
+---
+<section class="relative bg-brand-primary text-surface-dark">
+  <!-- Franja de señalización: remata la sección con la misma lógica de la barra de navegación -->
+  <div class="h-2 bg-[repeating-linear-gradient(135deg,var(--color-surface-dark)_0_14px,transparent_14px_28px)]" aria-hidden="true"></div>
+  <div class="container-x flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
+    <div class="max-w-xl">
+      <h2 class="text-3xl sm:text-4xl">{text}</h2>
+      {detail && <p class="mt-3 text-lg">{detail}</p>}
+    </div>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      {(buttonHref || hasWhatsapp) && <a href={buttonHref ?? whatsappLink(message)} data-wa={buttonHref ? undefined : ""} class="btn btn-dark">{button}</a>}
+      <a href={`mailto:${site.email}`} class={`btn ${buttonHref || hasWhatsapp ? 'btn-outline-dark' : 'btn-dark'}`}>Enviar correo</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { imagenDe } from '../../lib/servicios';
+interface Props { items: { archivo: string; alt: string }[]; nombre: string; resolver?: (archivo: string) => ImageMetadata | undefined; placeholders?: boolean }
+const { items, nombre, resolver = imagenDe, placeholders = true } = Astro.props;
+const MAX = 5;
+const reales = await Promise.all(
+  items.slice(0, MAX).map(async (it) => {
+    const src = resolver(it.archivo);
+    if (!src) return null;
+    const full = await getImage({ src, width: 1600, format: 'webp', quality: 80 });
+    return { src, alt: it.alt, full: full.src };
+  }),
+);
+const fotos = reales.filter((x): x is NonNullable<typeof x> => x !== null);
+// Con 3 o más fotos reales no se rellena con marcadores; con menos, se muestran 4 espacios (si hay marcadores)
+const slots = placeholders && fotos.length < 3 ? 4 : Math.max(1, Math.min(MAX, fotos.length));
+// Cuadrícula asimétrica con proporciones fijas (sin saltos de diseño)
+const spanSets: Record<number, string[]> = {
+  1: ['col-span-2 row-span-2 md:col-span-4'],
+  2: ['col-span-2 row-span-2', 'col-span-2 row-span-2'],
+  3: ['col-span-2 row-span-2', 'md:col-span-2', 'md:col-span-2'],
+  4: ['col-span-2 row-span-2', '', '', 'col-span-2'],
+  5: ['col-span-2 row-span-2', '', '', '', ''],
+};
+const spans = spanSets[slots];
+---
+<ul class="mt-8 grid auto-rows-[9rem] grid-cols-2 gap-3 md:auto-rows-[11rem] md:grid-cols-4">
+  {Array.from({ length: slots }).map((_, i) => {
+    const f = fotos[i];
+    return (
+      <li class={spans[i]}>
+        {f ? (
+          <button type="button" class="g-item group relative block h-full w-full overflow-hidden rounded-lg bg-surface-dark" data-full={f.full} data-alt={f.alt} aria-label={`Ampliar foto: ${f.alt}`} aria-haspopup="dialog">
+            <Picture formats={['avif', 'webp']} fallbackFormat="webp" pictureAttributes={{ class: 'contents' }} src={f.src} alt={f.alt} widths={[480, 800, 1200]} sizes={i === 0 ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 20vw, 50vw'} quality={65} loading="lazy"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-sm bg-surface-dark/85 text-brand-primary" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </span>
+          </button>
+        ) : (
+          <div class="bg-blueprint flex h-full w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-border-steel bg-surface-dark p-3 text-center text-text-muted-on-dark">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="text-brand-primary" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+            <span class="text-xs">[dato pendiente: foto de obra de {nombre.toLowerCase()}]</span>
+          </div>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<dialog id="lightbox" class="m-auto max-h-[92svh] w-[min(96vw,64rem)] overflow-hidden rounded-lg border-0 bg-surface-dark p-0 text-text-on-dark backdrop:bg-black/85" aria-label="Galería de obra">
+  <figure class="relative">
+    <img id="lb-img" src="" alt="" class="max-h-[78svh] w-full bg-black object-contain" />
+    <figcaption id="lb-cap" class="px-5 py-3 text-sm text-text-muted-on-dark"></figcaption>
+  </figure>
+  <button type="button" id="lb-close" class="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-md bg-surface-dark/90 text-text-on-dark" aria-label="Cerrar galería">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button type="button" id="lb-prev" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md bg-surface-dark/90 text-text-on-dark" aria-label="Foto anterior" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <button type="button" id="lb-next" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-md bg-surface-dark/90 text-text-on-dark" aria-label="Foto siguiente" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
+</dialog>
+
+<script>
+  // Lightbox accesible: <dialog> modal (foco atrapado, Esc cierra y devuelve el foco), flechas del teclado.
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+  if (dlg) {
+    const items = Array.from(document.querySelectorAll<HTMLButtonElement>('.g-item'));
+    const img = document.getElementById('lb-img') as HTMLImageElement;
+    const cap = document.getElementById('lb-cap')!;
+    const prev = document.getElementById('lb-prev') as HTMLButtonElement;
+    const next = document.getElementById('lb-next') as HTMLButtonElement;
+    let cur = 0;
+    const show = (i: number) => {
+      cur = (i + items.length) % items.length;
+      img.src = items[cur].dataset.full!; img.alt = items[cur].dataset.alt!; cap.textContent = items[cur].dataset.alt!;
+    };
+    prev.hidden = next.hidden = items.length < 2;
+    items.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg.showModal(); }));
+    document.getElementById('lb-close')!.addEventListener('click', () => dlg.close());
+    prev.addEventListener('click', () => show(cur - 1));
+    next.addEventListener('click', () => show(cur + 1));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+      // Foco atrapado: Tab y Shift+Tab ciclan entre los botones visibles del diálogo
+      if (e.key === 'Tab') {
+        const f = Array.from(dlg.querySelectorAll<HTMLButtonElement>('button')).filter((b) => !b.hidden);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1], act = document.activeElement;
+        if (e.shiftKey && (act === first || !dlg.contains(act))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (act === last || !dlg.contains(act))) { e.preventDefault(); first.focus(); }
+      }
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

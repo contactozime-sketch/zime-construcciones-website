@@ -1,0 +1,296 @@
+---
+import { getImage } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import { getProyectos } from "../../lib/proyectos";
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import ProcessSteps from "../../components/ProcessSteps.astro";
+import ServiceHero from "../../components/servicio/ServiceHero.astro";
+import ServiceSidebar from "../../components/servicio/ServiceSidebar.astro";
+import Gallery from "../../components/servicio/Gallery.astro";
+import Faq from "../../components/servicio/Faq.astro";
+import RelatedProjects from "../../components/servicio/RelatedProjects.astro";
+import MobileCtaBar from "../../components/servicio/MobileCtaBar.astro";
+import { imagenDe } from "../../lib/servicios";
+import { site } from "../../data/site";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("servicios")).sort(
+    (a, b) => a.data.orden - b.data.orden,
+  );
+  const proyectos = await getProyectos();
+  return all.map((s) => ({
+    params: { slug: s.id },
+    props: {
+      s,
+      casos: proyectos.filter((p) => p.data.servicio === s.id),
+      otros: all.filter((o) => o.id !== s.id), // los demás servicios
+    },
+  }));
+}
+const { s, casos, otros } = Astro.props;
+const { Content } = await render(s);
+const d = s.data;
+const url = `${site.url}/servicios/${s.id}/`;
+const hero = imagenDe(s.id);
+// Imagen Open Graph (1200×630) a partir de la foto del servicio
+const og = hero
+  ? (
+      await getImage({
+        src: hero,
+        width: 1200,
+        height: 630,
+        format: "jpg",
+        fit: "cover",
+      })
+    ).src
+  : undefined;
+const crumbs = [
+  { name: "Inicio", href: "/" },
+  { name: "Servicios", href: "/servicios/" },
+  { name: d.nombre },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: d.nombre,
+    description: d.descripcionCorta,
+    url,
+    serviceType: d.keywordPrincipal,
+    ...(og && { image: new URL(og, site.url).href }),
+    provider: { "@type": "Organization", name: site.name, url: site.url },
+    areaServed: [
+      { "@type": "City", name: "Melchor Ocampo" },
+      { "@type": "AdministrativeArea", name: "Estado de México" },
+      { "@type": "Country", name: "México" },
+    ],
+  },
+  ...(d.faq.length
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: d.faq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ]
+    : []),
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.href ? site.url + c.href : url,
+    })),
+  },
+];
+const msg = `Hola, quiero cotizar: ${d.nombre}`;
+// Encabezado de sección reutilizable
+const eyebrowCls = "eyebrow";
+---
+
+<Base
+  title={d.title}
+  description={d.metaDescription}
+  image={og}
+  jsonLd={jsonLd}
+  noindex={d.borrador}
+>
+  <ServiceHero
+    nombre={d.nombre}
+    h1={d.h1 ?? d.nombre}
+    lead={d.descripcionCorta}
+    imagen={hero}
+    imagenAlt={d.imagenAlt}
+    posicion={d.imagenPosicion}
+    datos={d.datosClave}
+    crumbs={crumbs}
+  />
+
+  <div class="container-x py-14 sm:py-20">
+    <div class="grid gap-x-12 gap-y-16 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <!-- 2. Introducción -->
+      <div class="prose-zime order-1 lg:col-start-1">
+        <Content />
+      </div>
+
+      <!-- Ficha técnica + tarjeta de cotización (sticky en escritorio) -->
+      <div class="order-2 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:row-span-8 lg:self-start">
+        <ServiceSidebar nombre={d.nombre} ficha={d.fichaTecnica} />
+      </div>
+
+      <!-- 3. Galería de obra -->
+      {d.galeria.some((g) => imagenDe(g.archivo)) && (
+      <section class="order-3 lg:col-start-1" aria-labelledby="h-galeria">
+        <p class={eyebrowCls}>Obra</p>
+        <h2 id="h-galeria" class="mt-3">
+          Galería de obra
+        </h2>
+        <Gallery items={d.galeria} nombre={d.nombre} placeholders={false} />
+      </section>
+      )}
+
+      <!-- 4. Qué incluye -->
+      {d.incluye.length > 0 && (
+        <section class="order-4 lg:col-start-1" aria-labelledby="h-incluye">
+          <p class={eyebrowCls}>Alcance</p>
+          <h2 id="h-incluye" class="mt-3">
+            {d.encabezados?.incluye ?? "Qué incluye"}
+          </h2>
+          <ol class="mt-8 grid gap-3 sm:grid-cols-2">
+            {d.incluye.map((item, i) => (
+              <li
+                class="reveal flex items-start gap-4 rounded-md border border-border-soft bg-surface-white p-4"
+                style={`--reveal-delay:${(i % 2) * 60}ms`}
+              >
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-surface-dark font-[family-name:var(--font-display)] text-xl font-extrabold text-brand-primary"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span class="pt-1.5 leading-snug">{item}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <!-- Tipos de proyecto (se conserva su encabezado con palabras clave) -->
+      {d.tiposDeProyecto.length > 0 && (
+        <section class="order-5 lg:col-start-1" aria-labelledby="h-tipos">
+          <p class={eyebrowCls}>Proyectos</p>
+          <h2 id="h-tipos" class="mt-3">
+            {d.encabezados?.tipos ?? "Tipos de proyecto"}
+          </h2>
+          <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+            {d.tiposDeProyecto.map((t) => (
+              <li class="reveal flex items-center gap-3 rounded-md bg-surface-alt p-4">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="shrink-0 text-brand-strong"
+                  aria-hidden="true"
+                >
+                  <path d="m5 12 5 5 9-10" />
+                </svg>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- 5. Proceso del servicio -->
+      {d.proceso.length > 0 && (
+        <section
+          class="order-6 rounded-lg bg-surface-dark p-6 text-text-on-dark sm:p-10 lg:col-start-1"
+          aria-labelledby="h-proceso"
+        >
+          <p class="eyebrow on-dark">Paso a paso</p>
+          <h2 id="h-proceso" class="mt-3">
+            Proceso del servicio
+          </h2>
+          <div class="mt-10">
+            <ProcessSteps steps={d.proceso} />
+          </div>
+        </section>
+      )}
+
+      <!-- 6. Beneficios -->
+      {d.beneficios.length > 0 && (
+        <section class="order-7 lg:col-start-1" aria-labelledby="h-beneficios">
+          <p class={eyebrowCls}>Ventajas</p>
+          <h2 id="h-beneficios" class="mt-3">
+            {d.encabezados?.beneficios ?? "Beneficios"}
+          </h2>
+          <ul class="mt-8 grid gap-4 md:grid-cols-2">
+            {d.beneficios.map((b, i) => (
+              <li
+                class:list={[
+                  "reveal rounded-lg border border-border-soft border-l-[6px] border-l-brand-primary bg-surface-white p-6 shadow-card",
+                  d.beneficios.length % 2 === 1 &&
+                    i === d.beneficios.length - 1 &&
+                    "md:col-span-2",
+                ]}
+              >
+                <span class="font-display text-lg font-bold tracking-widest text-brand-strong">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <p class="mt-2">{b}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- 7. Proyectos relacionados -->
+      <!-- {(casos.length > 0 || import.meta.env.DEV) && (
+        <section class="order-8 lg:col-start-1" aria-labelledby="h-casos">
+          <p class={eyebrowCls}>Casos</p>
+          <h2 id="h-casos" class="mt-3">Proyectos relacionados</h2>
+          <RelatedProjects casos={casos} />
+        </section>
+      )} -->
+
+      <!-- 8. Preguntas frecuentes -->
+      {d.faq.length > 0 && (
+        <section class="order-9 lg:col-start-1" aria-labelledby="h-faq">
+          <p class={eyebrowCls}>Dudas</p>
+          <h2 id="h-faq" class="mt-3">
+            Preguntas frecuentes
+          </h2>
+          <Faq items={d.faq} />
+        </section>
+      )}
+    </div>
+  </div>
+
+  <!-- 9. Otros servicios -->
+  <section class="section bg-surface-alt" aria-labelledby="h-otros">
+    <div class="container-x">
+      <p class={eyebrowCls}>Más especialidades</p>
+      <h2 id="h-otros" class="mt-3">
+        Otros servicios
+      </h2>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {otros.map((o, i) => (
+          <ServiceCard
+            s={o}
+            delay={(i % 3) * 60}
+            class={
+              otros.length % 2 === 1 && i === otros.length - 1
+                ? "sm:max-lg:col-span-2"
+                : undefined
+            }
+          />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Bloque final de cotización -->
+  <CtaBand
+    text={d.ctaTitulo}
+    detail={d.ctaTexto}
+    button={d.ctaBoton ?? "Solicitar cotización"}
+    buttonHref="/cotizar/"
+    message={msg}
+  />
+
+  <MobileCtaBar nombre={d.nombre} />
+</Base>

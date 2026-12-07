@@ -1,0 +1,37 @@
+---
+import { site } from '../../data/site';
+interface Props { sede: string; zonas: string[] }
+const { sede, zonas } = Astro.props;
+const addr = site.address;
+const mapQuery = addr ? encodeURIComponent(`${addr.street}, ${addr.city}, ${addr.state} ${addr.postalCode}`) : '';
+---
+<section class="section bg-surface-alt" aria-labelledby="h-cobertura">
+  <div class="container-x grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <p class="eyebrow reveal">Dónde trabajamos</p>
+      <h2 id="h-cobertura" class="reveal mt-3">Cobertura</h2>
+      <p class="reveal mt-4 text-text-muted">Sede en Melchor Ocampo, Estado de México, y atención en toda la república.</p>
+      <ul class="mt-8 space-y-3">
+        {zonas.map((z) => (
+          <li class="reveal flex items-center gap-3 rounded-md bg-surface-white p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-brand-strong" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+            <span class="font-semibold">{z}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal flex min-h-80 flex-col overflow-hidden rounded-lg bg-surface-dark text-text-on-dark shadow-card">
+      {addr
+        ? <iframe title={`Mapa: ubicación de ${site.name}`} src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="min-h-64 w-full flex-1 border-0"></iframe>
+        : <div class="bg-blueprint flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="text-brand-primary" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+            <p class="text-sm text-text-muted-on-dark">Mapa: se activará al confirmar la dirección en <code>src/data/site.ts</code>.</p>
+          </div>}
+      <div class="border-t-4 border-brand-primary p-5">
+        <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Sede</p>
+        <p class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-tight">{sede}</p>
+      </div>
+    </div>
+  </div>
+</section>

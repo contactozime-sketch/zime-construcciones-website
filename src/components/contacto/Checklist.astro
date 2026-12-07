@@ -1,0 +1,20 @@
+---
+interface Props { titulo: string; items: string[] }
+const { titulo, items } = Astro.props;
+---
+<section class="section bg-surface-alt" aria-labelledby="h-checklist">
+  <div class="container-x">
+    <p class="eyebrow reveal">Preparación</p>
+    <h2 id="h-checklist" class="reveal mt-3 max-w-3xl">{titulo}</h2>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {items.map((t, i) => (
+        <li class="reveal flex items-start gap-4 rounded-lg bg-surface-white p-5 shadow-card" style={`--reveal-delay:${(i % 2) * 60}ms`}>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-surface-dark text-brand-primary" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+          </span>
+          <span class="pt-1 leading-snug">{t}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

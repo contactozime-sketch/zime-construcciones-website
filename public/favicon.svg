@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="226 576 454 447">
+  <rect x="226" y="576" width="454" height="447" rx="60" fill="#fff"/>
+  <g transform="translate(453 799.5) scale(.84) translate(-453 -799.5)">
+    <path fill="#f57f11" d="M328 578 468 719V726L394 800 328 734Z"/>
+    <path fill="#b46108" d="M461 712 468 719V727L394 800 384 790Z"/>
+    <path fill="#0f1e3d" d="M468 578 578 685V944L492 858 328 1021V866L468 726Z"/>
+  </g>
+</svg>

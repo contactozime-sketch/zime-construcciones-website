@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * SISTEMA DE DISEÑO — Zime Construcciones
+ * Tokens semánticos (no nombres de color). Contrastes documentados en docs/design-system.md
+ */
+@theme {
+  /* Superficies */
+  --color-surface-dark: #14181d;      /* carbón azulado, base oscura */
+  --color-surface-raised: #1d242b;    /* tarjetas sobre oscuro */
+  --color-surface: #f7f4ee;           /* off-white cálido, secciones de contenido */
+  --color-surface-alt: #e6e3dc;       /* concreto, fondos alternos */
+  --color-surface-white: #ffffff;
+
+  /* Marca */
+  --color-brand-primary: #f2a93b;        /* ámbar: botones y acentos sobre oscuro */
+  --color-brand-primary-hover: #ffbe5c;
+  --color-brand-strong: #8f5a00;         /* ámbar como texto/iconos sobre claro */
+
+  /* Texto */
+  --color-text: #14181d;
+  --color-text-muted: #4a545d;
+  --color-text-on-dark: #f7f4ee;
+  --color-text-muted-on-dark: #b9c0c6;
+
+  /* Bordes */
+  --color-border-steel: #5e6b76;         /* gris acero (decorativo / UI ≥3:1) */
+  --color-border-soft: #d3cfc6;          /* separadores sobre claro */
+  --color-border-on-dark: #2d3640;
+
+  /* Estados (sobre fondo claro; fondo tintado en *-bg) */
+  --color-success: #1b7041;
+  --color-success-bg: #e5f3ea;
+  --color-warning: #8f5a00;
+  --color-warning-bg: #fbf0da;
+  --color-danger: #b3261e;
+  --color-danger-bg: #fbe8e6;
+  --color-info: #1f5f8b;
+  --color-info-bg: #e4f0f8;
+
+  --color-whatsapp: #25d366;
+
+  /* Alias heredados (páginas internas aún usan estos nombres) */
+  --color-amber: var(--color-brand-primary);
+  --color-amber-dark: var(--color-brand-strong);
+  --color-ink: var(--color-surface-dark);
+  --color-ink-soft: #2a323a;
+  --color-paper: #ffffff;
+  --color-mist: #efebe3;
+
+  /* Tipografía */
+  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radios: sobrios, de pieza metálica */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgb(20 24 29 / 0.08), 0 8px 24px -12px rgb(20 24 29 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(20 24 29 / 0.1), 0 18px 36px -14px rgb(20 24 29 / 0.4);
+
+  /* Breakpoints (mobile-first) */
+  --breakpoint-sm: 40rem;   /* 640 */
+  --breakpoint-md: 48rem;   /* 768 */
+  --breakpoint-lg: 64rem;   /* 1024 */
+  --breakpoint-xl: 90rem;   /* 1440 */
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-surface text-text antialiased;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; }
+  h1 { font-weight: 800; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 0.95; letter-spacing: 0.005em; }
+  h2 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; letter-spacing: 0.01em; }
+  h3 { font-weight: 700; font-size: 1.5rem; line-height: 1.1; letter-spacing: 0.02em; }
+  :focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 3px; }
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: var(--color-surface-dark); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .section { @apply py-16 sm:py-24; }
+
+  /* Etiqueta en mayúsculas: tamaño y tracking únicos en todo el sitio */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-brand-strong;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.2;
+  }
+  .eyebrow::before { content: ""; width: 2rem; height: 2px; background: currentColor; }
+  .on-dark .eyebrow, .eyebrow.on-dark { @apply text-brand-primary; }
+
+  /* Botones: 44px mínimo, transición 200ms */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2;
+    transition: background-color 200ms, color 200ms, border-color 200ms, transform 200ms, box-shadow 200ms;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-brand-primary text-surface-dark hover:bg-brand-primary-hover; }
+  .btn-dark { @apply bg-surface-dark text-text-on-dark hover:bg-ink-soft; }
+  .btn-outline { @apply border-2 border-white/60 text-white hover:border-white hover:bg-white hover:text-surface-dark; }
+  .btn-outline-dark { @apply border-2 border-surface-dark text-surface-dark hover:bg-surface-dark hover:text-text-on-dark; }
+
+  /* Botón de borde sobre fondo claro: invertido automáticamente (evita texto blanco sobre claro) */
+  .on-light .btn-outline, .btn-outline.on-light { @apply border-surface-dark text-surface-dark hover:bg-surface-dark hover:text-text-on-dark; }
+
+  /* Campos de formulario (compartidos por todos los formularios) */
+  .field { display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.875rem; font-weight: 600; }
+  .field > label { cursor: pointer; }
+  .field input:not([type="checkbox"]), .field select, .field textarea {
+    min-height: 2.75rem; width: 100%; border: 1px solid var(--color-border-steel); border-radius: var(--radius-md);
+    background: #fff; padding: 0.625rem 0.75rem; font: 400 1rem/1.4 var(--font-sans); color: var(--color-text);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--color-surface-dark); outline-offset: 1px; border-color: var(--color-surface-dark); }
+  .field [aria-invalid="true"] { border-color: var(--color-danger); background: var(--color-danger-bg); }
+  .field .err { color: var(--color-danger); font-weight: 600; font-size: 0.8125rem; }
+
+  /* Tarjeta de caso destacada (jerarquía en cuadrículas de 3 columnas) */
+  @media (min-width: 64rem) {
+    .case-item.is-featured { grid-column: span 2; grid-row: span 2; }
+    .case-item.is-featured .case-card { min-height: 36rem; }
+    .case-item.is-featured .case-title { font-size: 2.75rem; }
+  }
+
+  .prose-zime { @apply max-w-3xl space-y-4 text-lg leading-relaxed text-ink-soft; }
+  .prose-zime h2 { @apply mt-8; font-size: 2rem; }
+
+  /* Textura de plano: cuadrícula tenue */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(247 244 238 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(247 244 238 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Animación de entrada: solo si hay JS (clase .js en <html>) */
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease-out, transform 500ms ease-out; transition-delay: var(--reveal-delay, 0ms); }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+  }
+}
+
+/* Páginas con barra inferior fija en móvil: el botón flotante de WhatsApp queda por encima de la barra */
+@media (max-width: 63.99rem) {
+  body:has(#cta-bar) { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  body:has(#cta-bar) .wa-float { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}

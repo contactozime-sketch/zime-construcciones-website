@@ -1,0 +1,27 @@
+---
+// Tarjeta de caso (índice, home, servicios, nosotros y casos relacionados).
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { fotoProyecto, tituloCaso, type Proyecto } from '../../lib/proyectos';
+interface Props { p: Proyecto; delay?: number; featured?: boolean }
+const { p, delay = 0, featured = false } = Astro.props;
+const d = p.data;
+const foto = fotoProyecto(p.id, d.portada.archivo);
+const servicio = await getEntry('servicios', d.servicio);
+---
+<li class:list={['case-item reveal', featured && 'is-featured']} data-case data-servicio={d.servicio} data-estado={d.estado} style={`--reveal-delay:${delay}ms`}>
+  <a href={`/proyectos/${p.id}/`} class="case-card group relative isolate flex h-full min-h-80 flex-col justify-end overflow-hidden rounded-lg bg-surface-dark p-6 text-text-on-dark transition duration-200 hover:-translate-y-1 hover:shadow-lift sm:p-7">
+    {foto
+      ? <Picture formats={['avif', 'webp']} fallbackFormat="webp" pictureAttributes={{ class: 'contents' }} src={foto} alt="" widths={[480, 720, 960, 1280]} sizes="(min-width: 1024px) 40vw, 100vw" quality={65} loading="lazy"
+          class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+      : <span class="bg-blueprint absolute inset-0 -z-20" aria-hidden="true"></span>}
+    <span class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(20_24_29)_0%,rgb(20_24_29/0.92)_40%,rgb(20_24_29/0.45)_68%,rgb(20_24_29/0.1)_100%)]" aria-hidden="true"></span>
+    <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-25 bg-brand-primary transition-transform duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100" aria-hidden="true"></span>
+    {d.ejemplo && <span class="absolute left-4 top-4 rounded-sm bg-brand-primary px-2 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-surface-dark">Ejemplo ficticio</span>}
+    <span class="eyebrow on-dark">{servicio?.data.nombre ?? d.servicio}</span>
+    <span class="mt-2 block text-sm text-text-muted-on-dark">{d.municipio}, {d.estado}</span>
+    <h3 class="case-title mt-2 text-3xl leading-tight">{tituloCaso(p)}</h3>
+    <p class="mt-2 line-clamp-2 text-text-muted-on-dark">{d.resultado.trim().split(/(?<=[.!?])\s/)[0]}</p>
+    <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.08em] text-brand-primary">Ver proyecto <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span></span>
+  </a>
+</li>

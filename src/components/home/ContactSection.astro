@@ -1,0 +1,38 @@
+---
+import { site, whatsappLink } from '../../data/site';
+import QuoteForm from '../contacto/QuoteForm.astro';
+const pending = (v?: string | null) => !v || v.startsWith('[');
+const addr = site.address;
+const mapQuery = addr ? encodeURIComponent(`${addr.street}, ${addr.city}, ${addr.state} ${addr.postalCode}`) : '';
+---
+<section class="section bg-surface-dark text-text-on-dark" id="contacto-form">
+  <div class="container-x grid gap-12 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <p class="eyebrow on-dark reveal">Contacto</p>
+      <h2 class="reveal mt-3">Cuéntenos de su obra</h2>
+      <p class="reveal mt-4 text-text-muted-on-dark">Díganos qué necesita construir, dónde y para cuándo. Le respondemos con las dudas técnicas que haya y una cotización según el alcance.</p>
+
+      <!-- Bloque NAP -->
+      <address class="reveal mt-8 space-y-4 not-italic" itemscope itemtype="https://schema.org/Organization">
+        <p class="flex items-center gap-3"><span class="w-24 shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Empresa</span><span itemprop="name">{site.name}</span></p>
+        <p class="flex items-center gap-3"><span class="w-24 shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Sede</span><span>{addr ? `${addr.street}, ${addr.city}, ${addr.state} ${addr.postalCode}` : `${site.locality}, ${site.region} · Dirección: [dato pendiente]`}</span></p>
+        {!pending(site.phone) && <p class="flex items-center gap-3"><span class="w-24 shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Teléfono</span><a href={`tel:${site.phone.replace(/\D/g, '')}`} class="inline-flex min-h-11 items-center hover:text-brand-primary">{site.phone}</a></p>}
+        {!pending(site.whatsapp) && <p class="flex items-center gap-3"><span class="w-24 shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">WhatsApp</span><a href={whatsappLink()} class="inline-flex min-h-11 items-center hover:text-brand-primary">Escribir por WhatsApp</a></p>}
+        <p class="flex items-center gap-3"><span class="w-24 shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Correo</span><a href={`mailto:${site.email}`} class="inline-flex min-h-11 items-center break-all hover:text-brand-primary" itemprop="email">{site.email}</a></p>
+      </address>
+
+      <div class="reveal mt-8 overflow-hidden rounded-lg border border-border-on-dark">
+        {addr
+          ? <iframe title={`Mapa: ubicación de ${site.name}`} src={`https://www.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="h-64 w-full border-0"></iframe>
+          : <div class="bg-blueprint flex h-64 flex-col items-center justify-center gap-2 bg-surface-raised p-6 text-center">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-brand-primary" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+              <p class="text-sm text-text-muted-on-dark">Mapa: se activará al confirmar la dirección en <code>src/data/site.ts</code>.</p>
+            </div>}
+      </div>
+    </div>
+
+    <div class="lg:col-span-3 reveal">
+      <QuoteForm compact />
+    </div>
+  </div>
+</section>

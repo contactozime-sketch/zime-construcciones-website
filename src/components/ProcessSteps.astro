@@ -1,0 +1,20 @@
+---
+// Línea de pasos numerados con conector. Pensada para fondo oscuro.
+interface Props { steps: { titulo: string; texto: string }[]; twoColumns?: boolean }
+const { steps, twoColumns = false } = Astro.props;
+---
+<ol class:list={['process grid', twoColumns && 'two-col gap-x-16 lg:grid-flow-col lg:grid-rows-3']}>
+  {steps.map((st, i) => (
+    <li class="process-step reveal relative pb-10 pl-16 last:pb-0 lg:pb-12" style={`--reveal-delay:${(i % 3) * 80}ms`}>
+      <span class="absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-md border-2 border-brand-primary bg-surface-dark font-[family-name:var(--font-display)] text-xl font-extrabold text-brand-primary">{i + 1}</span>
+      <h3 class="text-2xl">{st.titulo}</h3>
+      <p class="mt-2 max-w-md text-text-muted-on-dark">{st.texto}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process-step::before { content: ""; position: absolute; left: 1.3125rem; top: 2.75rem; bottom: 0; width: 2px; background: repeating-linear-gradient(to bottom, var(--color-border-steel) 0 6px, transparent 6px 12px); }
+  .process-step:last-child::before { display: none; }
+  @media (min-width: 64rem) { .two-col .process-step:nth-child(3)::before { display: none; } }
+</style>

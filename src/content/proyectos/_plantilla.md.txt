@@ -1,0 +1,31 @@
+# Copiar como src/content/proyectos/<servicio>-<municipio>-<estado>.md (slug sin acentos).
+# Fotos en src/assets/images/proyectos/<slug>/ (portada y galería). Un caso nuevo NO requiere tocar código.
+# Obligatorios: tipo, servicio, municipio, estado, problema, solucion, resultado, fecha, portada.
+---
+tipo: "[Tipo de proyecto]"                 # H1 = "<tipo> en <municipio>"; title = "<tipo> en <municipio> | Zime"
+servicio: "pavimentos-de-concreto"         # slug de src/content/servicios/
+municipio: "[dato pendiente]"
+estado: "[dato pendiente]"
+fecha: 2026-01-01                          # fecha de ejecución
+problema: |
+  [dato pendiente]
+solucion: |
+  [dato pendiente: qué se hizo]
+resultado: |
+  [dato pendiente]
+portada:
+  archivo: "portada.jpg"
+  alt: "[descripción real de la foto]"
+# Opcionales
+clienteTipo: "[dato pendiente]"
+alcance: "[m², volumen, materiales, normas]"
+superficie: "[dato pendiente]"
+periodo: "[dato pendiente]"
+galeria:
+  - archivo: "galeria-1.jpg"
+    alt: "[descripción real de la foto]"
+relacionados: []                           # slugs de otros casos; si se omite, se eligen solos
+# Control (publicar = borrador: false). ejemplo: true solo para datos ficticios de desarrollo.
+ejemplo: false
+borrador: true
+---

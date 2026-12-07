@@ -1,0 +1,35 @@
+---
+// Tres acciones rápidas. Si el dato está pendiente, la tarjeta se muestra con marcador y sin enlace (nunca un enlace roto).
+import { site, whatsappLink } from '../../data/site';
+import { hasPhone, hasWhatsapp, telHref } from '../../lib/contacto';
+const acciones = [
+  ...(hasWhatsapp ? [{ clave: 'whatsapp', titulo: 'Escribir por WhatsApp', valor: 'Respuesta por mensaje', href: whatsappLink(), attrs: { 'data-wa': '' }, ext: true,
+    icon: 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.600 11.600 0 0 1-4.800-4.200c-.4-.5-1.200-1.600-1.200-3s.7-2 1-2.300c.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.400 0 .5l-.4.600-.3.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z', fill: true }] : []),
+  ...(hasPhone ? [{ clave: 'tel', titulo: 'Llamar', valor: site.phone, href: telHref, attrs: {}, icon: 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z' }] : []),
+  { clave: 'mail', titulo: 'Enviar correo', valor: site.email, href: `mailto:${site.email}`, attrs: { 'data-mail': '' }, icon: 'M3 6h18v12H3zM3 7l9 6 9-6' },
+];
+---
+<ul class="grid gap-3">
+  {acciones.map((a, i) => {
+    const inner = (
+      <>
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-surface-dark text-brand-primary" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill={a.fill ? 'currentColor' : 'none'} stroke={a.fill ? 'none' : 'currentColor'} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={a.icon} /></svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-tight">{a.titulo}</span>
+          <span class="block text-[0.8125rem] text-text-muted sm:text-sm [overflow-wrap:anywhere]">{a.valor}</span>
+        </span>
+        {a.href && <span class="hidden text-xl text-brand-strong sm:inline transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>}
+      </>
+    );
+    return (
+      <li class="reveal" style={`--reveal-delay:${i * 70}ms`}>
+        {a.href
+          ? <a href={a.href} {...a.attrs} target={a.ext ? '_blank' : undefined} rel={a.ext ? 'noopener' : undefined}
+              class="on-light group flex min-h-20 items-center gap-4 rounded-lg border border-border-soft bg-surface-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:shadow-card">{inner}</a>
+          : <div class="flex min-h-20 items-center gap-4 rounded-lg border border-dashed border-border-steel bg-surface-white/60 p-4">{inner}</div>}
+      </li>
+    );
+  })}
+</ul>

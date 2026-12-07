@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import logoOscuro from '../assets/images/logo-barra-oscuro.webp';
+import logoAmarillo from '../assets/images/logo-barra-amarillo.webp';
+import { getCollection } from 'astro:content';
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const path = Astro.url.pathname;
+// Sobre un hero con imagen (home, nosotros, contacto, cotizar y páginas de servicio) la barra es transparente; al bajar, o en otras páginas, es amarilla.
+const overHero = path === '/' || ['/nosotros/', '/contacto/', '/cotizar/'].includes(path) || /^\/proyectos\/([^/]+\/)?$/.test(path) || /^\/servicios\/[^/]+\/$/.test(path);
+const links = [
+  { href: '/proyectos/', label: 'Proyectos' },
+  { href: '/nosotros/', label: 'Nosotros' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+const active = (href: string) => path === href || path.startsWith(href);
+const link = 'hdr-link relative inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-[0.08em] after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-200 aria-[current=page]:after:scale-x-100 hover:after:scale-x-100';
+---
+<header
+  id="site-header"
+  data-state={overHero ? 'top' : 'solid'}
+  data-over-hero={overHero ? 'true' : 'false'}
+  class:list={['z-40 inset-x-0 top-0', overHero ? 'fixed' : 'sticky']}
+>
+  <a href="#main" class="sr-only z-50 rounded-md bg-brand-primary px-4 py-2 font-semibold text-surface-dark focus:not-sr-only focus:absolute focus:left-4 focus:top-2">Saltar al contenido</a>
+  <div class="container-x flex h-16 items-center justify-between gap-4">
+    <a href="/" class="inline-flex min-h-11 shrink-0 items-center" aria-label="Zime Construcciones, inicio">
+      <Image src={logoOscuro} alt="Zime Construcciones" height={96} class="logo-top h-12 w-auto" loading="eager" />
+      <Image src={logoAmarillo} alt="Zime Construcciones" height={96} class="logo-solid h-12 w-auto" loading="eager" />
+    </a>
+
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Principal">
+      <div class="group relative">
+        <a href="/servicios/" class={link} aria-current={active('/servicios/') ? 'page' : undefined}>Servicios</a>
+        <ul class="invisible absolute left-0 top-full w-72 rounded-b-md border border-border-soft bg-surface-white py-2 text-text opacity-0 shadow-lift transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          {servicios.map((s) => (
+            <li><a href={`/servicios/${s.id}/`} class="dd-link block min-h-11 px-4 py-2.5 text-sm text-text hover:bg-surface-alt aria-[current=page]:font-semibold" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>
+          ))}
+        </ul>
+      </div>
+      {links.map((l) => <a href={l.href} class={link} aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>)}
+      <a href="/cotizar/" class="hdr-cta btn min-h-11! py-2!">Cotizar</a>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <a href="/cotizar/" class="hdr-cta btn px-4! py-2!">Cotizar</a>
+      <button id="menu-btn" type="button" class="hdr-menu-btn flex h-11 w-11 items-center justify-center rounded-md border-2" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="m-open" d="M4 6h16M4 12h16M4 18h16"/><path class="m-close hidden" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" hidden class="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-border-on-dark bg-surface-dark text-text-on-dark lg:hidden" aria-label="Móvil">
+    <div class="container-x py-3">
+      <a href="/servicios/" class="m-link flex min-h-11 items-center font-semibold uppercase tracking-[0.08em]" aria-current={active('/servicios/') ? 'page' : undefined}>Servicios</a>
+      <ul class="mb-1 ml-1 border-l-2 border-brand-primary pl-4">
+        {servicios.map((s) => <li><a href={`/servicios/${s.id}/`} class="m-link flex min-h-11 items-center text-sm text-text-muted-on-dark" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>)}
+      </ul>
+      {links.map((l) => <a href={l.href} class="m-link flex min-h-11 items-center font-semibold uppercase tracking-[0.08em]" aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </div>
+  </nav>
+</header>
+
+<style is:global>
+  #site-header { transition: background-color 200ms ease, box-shadow 200ms ease, color 200ms ease; }
+
+  /* Estado sólido: amarillo con texto carbón (8.9:1) */
+  #site-header[data-state="solid"] { background-color: var(--color-brand-primary); color: var(--color-surface-dark); box-shadow: var(--shadow-card); }
+  #site-header[data-state="solid"] .logo-top { display: none; }
+  #site-header[data-state="solid"] .hdr-cta { background-color: var(--color-surface-dark); color: var(--color-text-on-dark); }
+  #site-header[data-state="solid"] .hdr-cta:hover { background-color: var(--color-ink-soft); }
+  #site-header[data-state="solid"] .hdr-menu-btn { border-color: var(--color-surface-dark); }
+  #site-header[data-state="solid"] :focus-visible { outline-color: var(--color-surface-dark); }
+
+  /* Estado transparente: texto claro sobre el video */
+  #site-header[data-state="top"] { background-color: transparent; color: #fff; box-shadow: none; }
+  #site-header[data-state="top"] .logo-solid { display: none; }
+  #site-header[data-state="top"] .hdr-cta { background-color: var(--color-brand-primary); color: var(--color-surface-dark); }
+  #site-header[data-state="top"] .hdr-cta:hover { background-color: var(--color-brand-primary-hover); }
+  #site-header[data-state="top"] .hdr-menu-btn { border-color: rgb(255 255 255 / 0.7); }
+  #site-header[data-state="top"] .hdr-link { text-shadow: 0 1px 8px rgb(0 0 0 / 0.5); }
+  #site-header[data-state="top"] .hdr-link:hover, #site-header[data-state="top"] .hdr-link[aria-current="page"] { color: var(--color-brand-primary); }
+
+  .hdr-link { transition: color 150ms; }
+  .m-link[aria-current="page"] { color: var(--color-brand-primary); }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const overHero = header.dataset.overHero === 'true';
+  const btn = document.getElementById('menu-btn') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu')!;
+
+  // Transparente solo en lo alto de la home y con el menú cerrado; en cualquier otro caso, amarillo.
+  const sync = () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    header.dataset.state = overHero && scrollY < 40 && !open ? 'top' : 'solid';
+  };
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    menu.hidden = !open;
+    btn.querySelector('.m-open')!.classList.toggle('hidden', open);
+    btn.querySelector('.m-close')!.classList.toggle('hidden', !open);
+    sync();
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  matchMedia('(min-width: 64rem)').addEventListener('change', (m) => m.matches && set(false));
+  addEventListener('scroll', sync, { passive: true });
+  sync();
+</script>

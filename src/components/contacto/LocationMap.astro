@@ -1,0 +1,50 @@
+---
+// Mapa con carga diferida: no se contacta a Google hasta que el usuario pulsa "Cargar mapa".
+import { site } from '../../data/site';
+import { addressText, mapsEmbed, mapsLink } from '../../lib/contacto';
+import { nosotros } from '../../data/nosotros';
+const { zonas } = nosotros.cobertura;
+---
+<section class="section bg-surface-alt" aria-labelledby="h-ubicacion">
+  <div class="container-x grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12">
+    <div>
+      <p class="eyebrow reveal">Dónde estamos</p>
+      <h2 id="h-ubicacion" class="reveal mt-3">Ubicación y cobertura</h2>
+      <p class="reveal mt-4 text-text-muted">Sede en {site.locality}, {site.region}, y atención en toda la república.</p>
+      <ul class="mt-8 space-y-3">
+        {zonas.map((z) => (
+          <li class="reveal flex items-center gap-3 rounded-md bg-surface-white p-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-brand-strong" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+            <span class="font-semibold">{z}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="reveal flex min-h-80 flex-col overflow-hidden rounded-lg bg-surface-dark text-text-on-dark shadow-card">
+      <div id="map-box" class="bg-blueprint flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center" data-src={mapsEmbed} data-title={`Mapa: ubicación de ${site.name}`}>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="text-brand-primary" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.800 7 11 7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg>
+        <p class="max-w-xs text-sm text-text-muted-on-dark">{addressText ? addressText : `${site.locality}, ${site.region} (zona de la sede; la dirección exacta está pendiente)`}</p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <button type="button" id="map-load" class="btn btn-primary">Cargar mapa</button>
+          <a href={mapsLink} target="_blank" rel="noopener" class="btn btn-outline">Abrir en Google Maps</a>
+        </div>
+      </div>
+      <div class="border-t-4 border-brand-primary p-5">
+        <p class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary">Sede</p>
+        <p class="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold uppercase leading-tight">{site.locality}, {site.region}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.getElementById('map-box');
+  document.getElementById('map-load')?.addEventListener('click', () => {
+    if (!box) return;
+    const f = document.createElement('iframe');
+    f.src = box.dataset.src!; f.title = box.dataset.title!; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.className = 'h-full min-h-72 w-full border-0';
+    box.replaceChildren(f); box.className = 'flex flex-1';
+  });
+</script>

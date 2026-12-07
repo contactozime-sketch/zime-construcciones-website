@@ -1,0 +1,201 @@
+---
+import fs from "node:fs";
+// El video se activa solo si los archivos existen en public/media/hero/
+const has = (f: string) =>
+  fs.existsSync(new URL(`../../../public/media/hero/${f}`, import.meta.url));
+const video = {
+  webm: has("hero.webm"),
+  mp4: has("hero.mp4"),
+  webmMobile: has("hero-mobile.webm"),
+  mp4Mobile: has("hero-mobile.mp4"),
+};
+const hasVideo = video.mp4 || video.webm;
+const showPlaceholder = import.meta.env.DEV && !hasVideo;
+---
+
+<section
+  class="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-surface-dark text-text-on-dark"
+  aria-labelledby="hero-title"
+>
+  <!-- Poster (elemento LCP) -->
+  <picture>
+    <source media="(max-width: 768px)" srcset="/media/hero/poster-mobile.jpg" />
+    <img
+      src="/media/hero/poster.jpg"
+      alt=""
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+      class="absolute inset-0 -z-30 h-full w-full object-cover"
+    />
+  </picture>
+
+  {hasVideo && (
+    <video
+      id="hero-video"
+      class="absolute inset-0 -z-20 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+      data-webm={video.webm ? "/media/hero/hero.webm" : ""}
+      data-mp4={video.mp4 ? "/media/hero/hero.mp4" : ""}
+      data-webm-m={video.webmMobile ? "/media/hero/hero-mobile.webm" : ""}
+      data-mp4-m={video.mp4Mobile ? "/media/hero/hero-mobile.mp4" : ""}
+    ></video>
+  )}
+
+  <!-- Textura de plano -->
+  <div class="bg-blueprint absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <!-- Overlay: lateral para el texto + inferior para la franja de confianza -->
+  <div
+    class="absolute inset-0 -z-10 bg-linear-to-r from-surface-dark/95 via-surface-dark/75 to-surface-dark/30"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-surface-dark/75 to-transparent"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-surface-dark to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Marcas de registro en esquinas -->
+  <span
+    class="pointer-events-none absolute right-6 top-24 hidden h-10 w-10 border-r-2 border-t-2 border-brand-primary/70 md:block"
+    aria-hidden="true"
+  ></span>
+  <span
+    class="pointer-events-none absolute bottom-24 right-6 hidden h-10 w-10 border-b-2 border-r-2 border-brand-primary/70 md:block"
+    aria-hidden="true"
+  ></span>
+
+  <div class="container-x relative pb-24 pt-24 sm:pb-36 sm:pt-40">
+    <p class="eyebrow on-dark reveal">CONSTRUCCIÓN E INFRAESTRUCTURA</p>
+    <h1
+      id="hero-title"
+      class="reveal mt-5 max-w-4xl"
+      style="--reveal-delay:80ms"
+    >
+      Constructora en el Estado de México:{" "}
+      <span class="text-brand-primary">
+        obra civil, pavimentos y estructura metálica
+      </span>
+    </h1>
+    <p
+      class="reveal mt-6 max-w-2xl text-lg text-text-on-dark/85 sm:text-xl"
+      style="--reveal-delay:160ms"
+    >
+      Zime Construcciones, con sede en Melchor Ocampo, ejecuta terracerías,
+      pavimentos de concreto, estructura metálica y obra civil para empresas e
+      instituciones en el Estado de México y en toda la república. Usted nos
+      describe la obra; nosotros le entregamos un alcance claro por escrito.
+    </p>
+    <div
+      class="reveal mt-9 flex flex-col gap-3 sm:flex-row"
+      style="--reveal-delay:240ms"
+    >
+      <a href="/cotizar/" class="btn btn-primary">
+        Solicitar cotización
+      </a>
+      <a href="/servicios/" class="btn btn-outline">
+        Ver servicios
+      </a>
+    </div>
+    {showPlaceholder && (
+      <p class="mt-8 inline-block rounded-sm border border-dashed border-brand-primary/70 px-3 py-1 text-xs tracking-wider text-brand-primary">
+        PLACEHOLDER: reemplazar por video/poster de obra Zime en
+        public/media/hero/ (solo visible en desarrollo)
+      </p>
+    )}
+  </div>
+
+  <a
+    href="#servicios"
+    class="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-text-muted-on-dark sm:flex"
+    aria-label="Desplazarse a servicios"
+  >
+    <span class="text-[0.75rem] font-semibold uppercase tracking-[0.2em]">
+      Desplazar
+    </span>
+    <span
+      class="scroll-line block h-10 w-px bg-brand-primary"
+      aria-hidden="true"
+    ></span>
+  </a>
+</section>
+
+<style>
+  .scroll-line {
+    transform-origin: top;
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // Carga del video diferida: no compite con el LCP y respeta movimiento reducido, ahorro de datos y redes lentas.
+  const v = document.getElementById("hero-video") as HTMLVideoElement | null;
+  if (v) {
+    const conn = (navigator as any).connection;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const slow =
+      conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ""));
+    if (!reduce && !slow) {
+      const start = () => {
+        const mobile = matchMedia("(max-width: 768px)").matches;
+        const d = v.dataset;
+        const pairs: [string | undefined, string][] = mobile
+          ? [
+              [d.webmM || d.webm, "video/webm"],
+              [d.mp4M || d.mp4, "video/mp4"],
+            ]
+          : [
+              [d.webm, "video/webm"],
+              [d.mp4, "video/mp4"],
+            ];
+        pairs.forEach(([src, type]) => {
+          if (!src) return;
+          const s = document.createElement("source");
+          s.src = src;
+          s.type = type;
+          v.appendChild(s);
+        });
+        v.load();
+        v.play()
+          .then(() => v.classList.remove("opacity-0"))
+          .catch(() => {});
+      };
+      const idle =
+        (window as any).requestIdleCallback ||
+        ((f: () => void) => setTimeout(f, 800));
+      const io = new IntersectionObserver((e) => {
+        if (e[0].isIntersecting) {
+          io.disconnect();
+          idle(start);
+        } else v.pause();
+      });
+      io.observe(v);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) v.pause();
+        else if (!v.classList.contains("opacity-0")) v.play().catch(() => {});
+      });
+    }
+  }
+</script>

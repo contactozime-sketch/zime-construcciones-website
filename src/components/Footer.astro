@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.webp';
+import { getCollection } from 'astro:content';
+import { site, whatsappLink } from '../data/site';
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const pending = (v?: string | null) => !v || v.startsWith('[');
+const a = 'inline-flex min-h-11 items-center hover:text-brand-primary transition-colors duration-150';
+const h = 'mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-primary';
+---
+<footer class="border-t-4 border-brand-primary bg-surface-dark text-text-muted-on-dark">
+  <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.35fr]">
+    <div>
+      <div class="inline-block rounded-md bg-white px-3 py-2">
+        <Image src={logo} alt="Zime Construcciones. Calidad en cada obra, confianza en cada proyecto" height={176} class="h-[5.5rem] w-auto" loading="lazy" />
+      </div>
+      <p class="mt-4 text-sm">Construcción e infraestructura para empresas y gobierno en toda la República Mexicana.</p>
+      <p class="mt-3 text-sm">{site.locality}, {site.region}</p>
+    </div>
+    <nav aria-label="Servicios">
+      <h2 class={h}>Servicios</h2>
+      <ul class="text-sm">{servicios.map((s) => <li><a class={a} href={`/servicios/${s.id}/`}>{s.data.nombre}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Empresa">
+      <h2 class={h}>Empresa</h2>
+      <ul class="text-sm">
+        <li><a class={a} href="/nosotros/">Nosotros</a></li>
+        <li><a class={a} href="/proyectos/">Proyectos</a></li>
+        <li><a class={a} href="/cotizar/">Cotizar</a></li>
+        <li><a class={a} href="/contacto/">Contacto</a></li>
+        {site.avisoPrivacidad && <li><a class={a} href="/aviso-de-privacidad/">Aviso de privacidad</a></li>}
+      </ul>
+    </nav>
+    <div>
+      <h2 class={h}>Contacto</h2>
+      <ul class="text-sm">
+        <li><a class={`${a} break-words`} href={`mailto:${site.email}`}>{site.email}</a></li>
+        {!pending(site.phone) && <li class="flex min-h-11 items-center">Tel: {site.phone}</li>}
+        {!pending(site.whatsapp) && <li class="flex min-h-11 items-center"><a href={whatsappLink()} class={a}>WhatsApp</a></li>}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-border-on-dark py-5 pb-24 text-center text-xs text-text-muted-on-dark sm:pb-5">
+    © {new Date().getFullYear()} {site.name}. Todos los derechos reservados.
+  </div>
+</footer>

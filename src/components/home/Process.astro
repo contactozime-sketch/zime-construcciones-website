@@ -1,0 +1,18 @@
+---
+import ProcessSteps from '../ProcessSteps.astro';
+const proceso = [
+  ['Contacto y datos básicos', 'Usted nos indica tipo de obra, ubicación y superficie aproximada. Con eso se define si hace falta visita.'],
+  ['Visita al sitio', 'Se revisa el terreno o la obra existente, los accesos y las condiciones de trabajo.'],
+  ['Cotización y alcance', 'Recibe un documento con conceptos, materiales y exclusiones. La cotización se prepara según el alcance.'],
+  ['Programa de obra', 'Se acuerdan fechas y etapas una vez definido el alcance.'],
+  ['Ejecución con supervisión', 'Un responsable de obra dirige los trabajos y le informa avances.'],
+  ['Entrega', 'Se recorre la obra juntos, se revisan pendientes y se cierra con lo acordado.'],
+].map(([titulo, texto]) => ({ titulo, texto }));
+---
+<section class="section bg-surface-dark text-text-on-dark">
+  <div class="container-x">
+    <p class="eyebrow on-dark reveal">Cómo trabajamos</p>
+    <h2 class="reveal mt-3 max-w-3xl">Del primer contacto a la entrega de obra</h2>
+    <div class="mt-12"><ProcessSteps steps={proceso} twoColumns /></div>
+  </div>
+</section>

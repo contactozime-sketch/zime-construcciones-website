@@ -1,0 +1,17 @@
+---
+import { site, whatsappLink } from '../../data/site';
+import { hasWhatsapp } from '../../lib/contacto';
+import { isPending } from '../../lib/servicios';
+interface Props { nombre: string }
+const { nombre } = Astro.props;
+const tel = isPending(site.phone) ? null : site.phone;
+---
+<!-- Barra inferior fija (solo móvil). El botón flotante de WhatsApp se sube por encima: ver global.css -->
+<div id="cta-bar" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border-on-dark bg-surface-dark p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden">
+  {hasWhatsapp
+    ? <a href={whatsappLink(`Hola, quiero cotizar: ${nombre}`)} class="btn btn-primary min-h-12 px-3 text-xs">Cotizar por WhatsApp</a>
+    : <a href="/cotizar/" class="btn btn-primary min-h-12 px-3 text-xs">Solicitar cotización</a>}
+  {tel
+    ? <a href={`tel:${tel.replace(/\D/g, '')}`} class="btn btn-outline min-h-12 px-3 text-xs">Llamar</a>
+    : <a href={`mailto:${site.email}`} class="btn btn-outline min-h-12 px-3 text-xs">Enviar correo</a>}
+</div>

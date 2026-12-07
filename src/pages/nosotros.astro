@@ -1,0 +1,86 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeroImage from '../components/PageHeroImage.astro';
+import TrustBar from '../components/home/TrustBar.astro';
+import WhoWeAre from '../components/nosotros/WhoWeAre.astro';
+import Principles from '../components/nosotros/Principles.astro';
+import Team from '../components/nosotros/Team.astro';
+import Coverage from '../components/nosotros/Coverage.astro';
+import RelatedProjects from '../components/servicio/RelatedProjects.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { nosotros as n } from '../data/nosotros';
+import { fotoNosotros } from '../lib/nosotros';
+import { isPending } from '../lib/servicios';
+import { getProyectos } from '../lib/proyectos';
+import { site } from '../data/site';
+
+const hero = fotoNosotros('hero');
+const quienes = fotoNosotros('quienes-somos');
+const og = hero ? (await getImage({ src: hero, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src : undefined;
+const casos = await getProyectos();
+const url = `${site.url}/nosotros/`;
+const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Nosotros' }];
+
+// Solo datos confirmados: lo que sea marcador [dato pendiente] se omite
+const organization = {
+  '@type': 'Organization', name: site.name, url: site.url, email: site.email,
+  ...(!isPending(site.phone) && { telephone: site.phone }),
+  ...(site.address && { address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.postalCode, addressCountry: 'MX' } }),
+  ...(!site.address && { address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'MX' } }),
+  areaServed: [{ '@type': 'City', name: 'Melchor Ocampo' }, { '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }],
+  ...(site.social.length && { sameAs: site.social }),
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: n.h1, description: n.description, url,
+    ...(og && { primaryImageOfPage: new URL(og, site.url).href }), about: organization },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.name, item: c.href ? site.url + c.href : url })) },
+];
+---
+<Base title={n.title} description={n.description} image={og} jsonLd={jsonLd}>
+  <!-- 1. Hero -->
+  <PageHeroImage eyebrow="Nosotros" h1={n.h1} lead={n.lead} imagen={hero} imagenAlt={n.alt.hero} crumbs={crumbs}
+    placeholder="PLACEHOLDER: foto de obra de Zime en src/assets/images/nosotros/hero.jpg (solo visible en desarrollo)" />
+
+  <!-- 2. Declaración de introducción -->
+  <section class="section pb-10 sm:pb-12" aria-label="Introducción">
+    <div class="container-x">
+      <p class="reveal max-w-3xl border-l-4 border-brand-primary pl-6 text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{n.intro}</p>
+    </div>
+  </section>
+
+  <!-- 3. Tira de datos -->
+  <div class="pb-6 sm:pb-8"><TrustBar items={n.datos} overlap={false} /></div>
+
+  <!-- 4. Quiénes somos -->
+  <WhoWeAre filas={n.quienes} foto={quienes} alt={n.alt.quienes} />
+
+  <!-- 5. Cómo trabajamos -->
+  <Principles items={n.principios} cierre={n.principiosCierre} />
+
+  <!-- 6. Equipo -->
+  <Team equipo={n.equipo} nota={n.equipoNota} />
+
+  <!-- 8. Cobertura (certificaciones: sección omitida por ahora) -->
+  <Coverage sede={n.cobertura.sede} zonas={n.cobertura.zonas} />
+
+  <!-- 9. Obras de referencia -->
+  {(casos.length > 0 || import.meta.env.DEV) && (
+  <section class="section" aria-labelledby="h-obras">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow">Casos</p>
+          <h2 id="h-obras" class="mt-3">Obras de referencia</h2>
+        </div>
+        <a href="/proyectos/" class="btn btn-dark self-start md:self-auto">Ver todos los proyectos</a>
+      </div>
+      <RelatedProjects casos={casos} count={3} />
+    </div>
+  </section>
+  )}
+
+  <!-- 10. Cotización -->
+  <CtaBand text="Cuéntenos de su obra" detail="Díganos qué necesita construir, dónde y para cuándo. Le respondemos con las dudas técnicas que haya y una cotización según el alcance." button="Solicitar cotización" buttonHref="/cotizar/" />
+</Base>

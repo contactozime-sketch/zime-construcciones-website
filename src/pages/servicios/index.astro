@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base title="Servicios de Construcción en Melchor Ocampo | Zime" description="Pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial en el Estado de México.">
+  <PageHero eyebrow="Servicios" title="Servicios de construcción en Melchor Ocampo y el Estado de México" lead="Zime Construcciones ejecuta diez tipos de obra. Puede contratar uno solo o combinarlos en un mismo proyecto. Aquí encuentra qué incluye cada servicio y en qué casos se aplica." />
+  <section class="section">
+    <div class="container-x"><ServiceList servicios={servicios} heading="h2" /></div>
+  </section>
+  <CtaBand />
+</Base>

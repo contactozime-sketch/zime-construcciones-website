@@ -1,0 +1,22 @@
+---
+// Casos relacionados. En producción solo muestra casos reales; los marcadores existen solo en desarrollo.
+import CaseCard from '../proyectos/CaseCard.astro';
+import type { Proyecto } from '../../lib/proyectos';
+interface Props { casos: Proyecto[]; count?: 2 | 3 }
+const { casos, count = 2 } = Astro.props;
+const lista = casos.slice(0, count);
+const vacios = import.meta.env.DEV ? Array.from({ length: count - lista.length }) : [];
+---
+{(lista.length > 0 || vacios.length > 0) && (
+  <ul class:list={['mt-8 grid gap-4 sm:grid-cols-2', count === 3 && 'lg:grid-cols-3']}>
+    {lista.map((p, i) => <CaseCard p={p} delay={i * 70} />)}
+    {vacios.map(() => (
+      <li>
+        <div class="bg-blueprint flex min-h-72 flex-col justify-end rounded-lg border border-dashed border-brand-primary/60 bg-surface-dark p-6 text-text-on-dark">
+          <span class="eyebrow on-dark">Solo desarrollo</span>
+          <span class="mt-2 block font-[family-name:var(--font-display)] text-3xl font-bold uppercase leading-tight">[dato pendiente: caso publicado]</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

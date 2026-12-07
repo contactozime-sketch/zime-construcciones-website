@@ -1,0 +1,17 @@
+---
+interface Props { items: { name: string; href?: string }[]; tone?: 'light' | 'dark'; contained?: boolean }
+const { items, tone = 'light', contained = true } = Astro.props;
+const dark = tone === 'dark';
+---
+<nav aria-label="Migas de pan" class:list={[contained && 'container-x', 'py-4 text-sm', dark ? 'text-text-muted-on-dark' : 'text-text-muted']}>
+  <ol class="flex flex-wrap items-center gap-x-2">
+    {items.map((i, n) => (
+      <li class="flex items-center gap-2">
+        {n > 0 && <span aria-hidden="true">/</span>}
+        {i.href
+          ? <a class:list={['inline-flex min-h-11 items-center underline-offset-4 transition-colors duration-150 hover:underline', dark ? 'hover:text-brand-primary' : 'hover:text-brand-strong']} href={i.href}>{i.name}</a>
+          : <span class:list={['font-semibold', dark ? 'text-text-on-dark' : 'text-text']} aria-current="page">{i.name}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

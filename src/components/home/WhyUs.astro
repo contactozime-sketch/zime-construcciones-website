@@ -1,0 +1,25 @@
+---
+const porque = [
+  ['Alcance por escrito', 'Antes de empezar, usted recibe qué se va a hacer, con qué materiales y qué queda fuera. Los cambios se acuerdan antes de ejecutarse, no después.'],
+  ['Un solo interlocutor', 'Una persona responde por la obra de principio a fin. No tiene que repetir su proyecto a cada área.'],
+  ['Obra que se revisa', 'Se verifican niveles, compactación y acabados durante la ejecución, no solo al final.'],
+  ['Varias especialidades, una contratista', 'Terracerías, concreto y estructura se coordinan entre sí. Eso evita huecos de responsabilidad entre contratistas distintos.'],
+  ['Cotización según alcance', 'Se cotiza con base en lo que hay que construir, no en una cifra genérica.'],
+  ['Experiencia y respaldo', 'Más de 5 años de operación y más de 10 proyectos realizados.'],
+];
+---
+<section class="section bg-surface-alt">
+  <div class="container-x">
+    <p class="eyebrow reveal">Por qué elegirnos</p>
+    <h2 class="reveal mt-3">Cómo trabajamos en obra</h2>
+    <div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-border-steel/40 bg-border-steel/40 sm:grid-cols-2 lg:grid-cols-3">
+      {porque.map(([t, d], i) => (
+        <div class="reveal bg-surface p-6 sm:p-8" style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="font-[family-name:var(--font-display)] text-lg font-bold tracking-[0.1em] text-brand-strong">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-2 text-2xl">{t}</h3>
+          <p class="mt-3 text-sm text-text-muted">{d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

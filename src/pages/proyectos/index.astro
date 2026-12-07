@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeroImage from '../../components/PageHeroImage.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CaseBrowser from '../../components/proyectos/CaseBrowser.astro';
+import { getImage } from 'astro:assets';
+import { esIndexable, fotoIndice, getProyectos, tituloCaso } from '../../lib/proyectos';
+import { site } from '../../data/site';
+
+const title = 'Proyectos de Construcción | Zime Construcciones';
+const description = 'Casos de obra civil, pavimentación y estructura metálica realizados por Zime Construcciones en el Estado de México y otras entidades.';
+const proyectos = await getProyectos();
+const hero = fotoIndice('hero');
+const og = hero ? (await getImage({ src: hero, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src : undefined;
+const url = `${site.url}/proyectos/`;
+const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Proyectos' }];
+// Con menos de 3 casos reales la página se queda sin indexar (y fuera del sitemap: ver astro.config.mjs)
+const noindex = !esIndexable(proyectos);
+
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Proyectos de construcción en el Estado de México', description, url,
+    ...(proyectos.length && { mainEntity: { '@type': 'ItemList', numberOfItems: proyectos.length,
+      itemListElement: proyectos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: tituloCaso(p), url: `${site.url}/proyectos/${p.id}/` })) } }) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.name, item: c.href ? site.url + c.href : url })) },
+];
+---
+<Base title={title} description={description} image={og} jsonLd={jsonLd} noindex={noindex}>
+  <PageHeroImage eyebrow="Proyectos" h1="Proyectos de construcción en el Estado de México"
+    lead="Casos de obra civil y de pavimentación en el Estado de México y otras entidades. Cada uno describe el problema, qué se hizo y el resultado."
+    imagen={hero} imagenAlt="Obra ejecutada por Zime Construcciones" crumbs={crumbs}
+    placeholder="PLACEHOLDER: foto de obra de Zime en src/assets/images/proyectos/hero.jpg (solo visible en desarrollo)" />
+
+  {/* Estado vacío (sin casos): solo texto breve, sin marcadores públicos */}
+  {proyectos.length > 0
+    ? <CaseBrowser proyectos={proyectos} />
+    : (
+      <section class="section" aria-label="Próximamente">
+        <div class="container-x">
+          <p class="max-w-2xl border-l-4 border-brand-primary pl-6 text-xl leading-relaxed">Estamos preparando la publicación de casos de obra. Mientras tanto, cuéntenos su proyecto.</p>
+        </div>
+      </section>
+    )}
+
+  <CtaBand text={proyectos.length ? 'Para una obra similar, solicite su cotización' : 'Cuéntenos de su obra'}
+    detail="Díganos qué necesita construir, dónde y para cuándo. Le respondemos con las dudas técnicas que haya y una cotización según el alcance."
+    button="Solicitar cotización" buttonHref="/cotizar/" />
+</Base>

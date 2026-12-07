@@ -1,0 +1,91 @@
+---
+// Plantilla compartida por /contacto/ y /cotizar/ (cada una conserva su H1, title y meta).
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeroImage from '../PageHeroImage.astro';
+import CtaBand from '../CtaBand.astro';
+import QuickActions from './QuickActions.astro';
+import Checklist from './Checklist.astro';
+import QuoteForm from './QuoteForm.astro';
+import ContactCards from './ContactCards.astro';
+import LocationMap from './LocationMap.astro';
+import { site } from '../../data/site';
+import { contacto as c } from '../../data/contacto';
+import { fotoContacto } from '../../lib/contactoFotos';
+import { hasPhone } from '../../lib/contacto';
+
+interface Props { title: string; description: string; h1: string; path: '/contacto/' | '/cotizar/'; crumb: string; schema: 'ContactPage' | 'WebPage' }
+const { title, description, h1, path, crumb, schema } = Astro.props;
+
+const hero = fotoContacto('hero');
+const og = hero ? (await getImage({ src: hero, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src : undefined;
+const url = `${site.url}${path}`;
+const crumbs = [{ name: 'Inicio', href: '/' }, { name: crumb }];
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const mapa = Object.fromEntries(servicios.map((s) => [s.id, s.data.nombre]));
+
+// Solo datos confirmados
+const organization = {
+  '@type': 'Organization', name: site.name, url: site.url, email: site.email,
+  ...(hasPhone && { telephone: site.phone }),
+  address: site.address
+    ? { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.postalCode, addressCountry: 'MX' }
+    : { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'MX' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'ventas', email: site.email, ...(hasPhone && { telephone: site.phone }), availableLanguage: 'es' },
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': schema, name: h1, description, url, about: organization },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((x, i) => ({
+    '@type': 'ListItem', position: i + 1, name: x.name, item: x.href ? site.url + x.href : url })) },
+];
+---
+<Base title={title} description={description} image={og} jsonLd={jsonLd}>
+  <!-- 1. Hero -->
+  <PageHeroImage eyebrow="Contacto" h1={h1} imagen={hero} imagenAlt="Obra ejecutada por Zime Construcciones" crumbs={crumbs}
+    placeholder="PLACEHOLDER: foto de obra o de la sede en src/assets/images/contacto/hero.jpg (solo visible en desarrollo)" />
+
+  <!-- 2. Introducción y acciones rápidas -->
+  <section class="section" aria-label="Cómo contactarnos">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <p class="reveal border-l-4 border-brand-primary pl-6 text-xl leading-relaxed">{c.intro}</p>
+      <QuickActions />
+    </div>
+  </section>
+
+  <!-- 3. Checklist -->
+  <Checklist titulo={c.checklistTitulo} items={c.checklist} />
+
+  <!-- 4. Formulario -->
+  <section class="section bg-surface-dark" aria-label="Formulario de cotización">
+    <div class="container-x"><div class="mx-auto max-w-3xl"><QuoteForm /></div></div>
+  </section>
+
+  <!-- 5. Datos de contacto -->
+  <ContactCards titulo={c.datosTitulo} />
+
+  <!-- 6. Ubicación y cobertura -->
+  <LocationMap />
+
+  <!-- 7. Bloque final -->
+  <CtaBand text="Cuéntenos de su obra" detail="Díganos qué necesita construir, dónde y para cuándo. Le respondemos con las dudas técnicas que haya y una cotización según el alcance." button="Escribir por WhatsApp" />
+
+  <div id="svc-map" data-map={JSON.stringify(mapa)} hidden></div>
+</Base>
+
+<script>
+  // Si se llega desde una página de servicio (?servicio=<slug>), los enlaces de WhatsApp y correo
+  // llevan el nombre del servicio en el mensaje precargado.
+  const slug = new URLSearchParams(location.search).get('servicio');
+  const mapa: Record<string, string> = JSON.parse(document.getElementById('svc-map')?.dataset.map ?? '{}');
+  const nombre = slug ? mapa[slug] : undefined;
+  if (nombre) {
+    const msg = `Hola, quiero cotizar: ${nombre}`;
+    document.querySelectorAll<HTMLAnchorElement>('a[data-wa]').forEach((a) => {
+      try { const u = new URL(a.href); u.searchParams.set('text', msg); a.href = u.toString(); } catch {}
+    });
+    document.querySelectorAll<HTMLAnchorElement>('a[data-mail]').forEach((a) => {
+      try { const u = new URL(a.href); u.searchParams.set('subject', `Cotización: ${nombre}`); a.href = u.toString().replace(/\+/g, '%20'); } catch {}
+    });
+  }
+</script>

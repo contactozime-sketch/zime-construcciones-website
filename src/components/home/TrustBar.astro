@@ -1,0 +1,31 @@
+---
+// Datos confirmados: +5 años, +10 proyectos. Sin certificaciones (no se muestran).
+// Cobertura y tipo de cliente salen del texto vigente del hero.
+interface Item { value: string; label: string; icon: string; pendiente?: boolean }
+interface Props { items?: Item[]; overlap?: boolean }
+const defaults: Item[] = [
+  { value: '+5', label: 'años de experiencia', icon: 'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4' },
+  { value: '+10', label: 'proyectos realizados', icon: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6' },
+  { value: 'Nacional', label: 'cobertura en toda la república', icon: 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z' },
+  { value: 'B2B', label: 'empresas e instituciones', icon: 'M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2m4 0h2' },
+];
+const { items: todos = defaults, overlap = true } = Astro.props;
+const items = todos.filter((it) => !it.pendiente);
+---
+<section class:list={['relative z-10', overlap && '-mt-14 sm:-mt-16']} aria-label="Datos de la empresa">
+  <div class="container-x">
+    <ul class={`grid grid-cols-2 overflow-hidden rounded-lg border-t-4 border-brand-primary bg-surface-white shadow-lift ${items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+      {items.map((it, i) => (
+        <li class:list={['reveal flex items-center gap-3 p-4 sm:gap-4 sm:p-6', i % 2 === 1 && 'border-l border-border-soft', i > 1 && 'border-t border-border-soft lg:border-t-0', i > 0 && 'lg:border-l lg:border-border-soft', items.length % 2 === 1 && i === items.length - 1 && 'max-lg:col-span-2']} style={`--reveal-delay:${i * 70}ms`}>
+          <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-md bg-surface-dark text-brand-primary sm:flex" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={it.icon} /></svg>
+          </span>
+          <div>
+            <p class="font-[family-name:var(--font-display)] text-3xl font-extrabold uppercase leading-none text-text sm:text-4xl">{it.value}</p>
+            <p class="mt-1 text-sm leading-snug text-text-muted">{it.label}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

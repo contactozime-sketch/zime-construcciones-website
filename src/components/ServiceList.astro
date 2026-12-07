@@ -1,0 +1,37 @@
+---
+// Cuadrícula de servicios en 4 columnas; las tarjetas sobrantes de la última fila se ensanchan para no dejar huecos.
+import type { CollectionEntry } from "astro:content";
+import ServiceCard from "./ServiceCard.astro";
+interface Props {
+  servicios: CollectionEntry<"servicios">[];
+  heading?: "h2" | "h3";
+  class?: string;
+}
+const { servicios, heading = "h3", class: cls } = Astro.props;
+const n = servicios.length;
+const sobran = n % 4;
+const ancho = (i: number) => {
+  const clases: string[] = [];
+  if (n % 2 === 1 && i === n - 1) clases.push("sm:col-span-2");
+  if (sobran === 2 && i >= n - 2) clases.push("lg:col-span-2");
+  else if (sobran === 1 && i === n - 1) clases.push("lg:col-span-4");
+  else if (sobran === 3 && i === n - 1) clases.push("lg:col-span-2");
+  else if (n % 2 === 1 && i === n - 1) clases.push("lg:col-span-1");
+  return clases.join(" ");
+};
+const esAncha = (i: number) =>
+  (sobran === 2 && i >= n - 2) ||
+  ((sobran === 1 || sobran === 3) && i === n - 1);
+---
+
+<ul class:list={["grid gap-2 sm:grid-cols-2 lg:grid-cols-4", cls]}>
+  {servicios.map((s, i) => (
+    <ServiceCard
+      s={s}
+      heading={heading}
+      class={ancho(i)}
+      wide={esAncha(i)}
+      delay={(i % 4) * 70}
+    />
+  ))}
+</ul>

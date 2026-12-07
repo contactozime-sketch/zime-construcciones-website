@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import { isPending } from '../../lib/servicios';
+interface Props { filas: { etiqueta: string; valor: string }[]; foto?: ImageMetadata; alt: string }
+const { filas: todas, foto, alt } = Astro.props;
+const filas = todas.filter((f) => !isPending(f.valor));
+---
+{(filas.length > 0 || foto) && (
+<section class="section" aria-labelledby="h-quienes">
+  <div class="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="order-2 lg:order-1">
+      <p class="eyebrow reveal">Empresa</p>
+      <h2 id="h-quienes" class="reveal mt-3">Quiénes somos</h2>
+      <dl class="mt-8 divide-y divide-border-soft border-y border-border-soft">
+        {filas.map((f, i) => (
+          <div class="reveal grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6" style={`--reveal-delay:${i * 50}ms`}>
+            <dt class="text-[0.75rem] font-semibold uppercase leading-snug tracking-[0.2em] text-brand-strong">{f.etiqueta}</dt>
+            <dd class="text-text-muted">{f.valor}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <!-- Foto de obra o instalaciones: proporción fija 4:5 (sin saltos de diseño) -->
+    {foto && <figure class="order-1 lg:order-2">
+      <div class="relative aspect-[4/5] w-full max-w-xl overflow-hidden rounded-lg bg-surface-dark lg:ml-auto">
+        <Picture formats={['avif', 'webp']} fallbackFormat="webp" pictureAttributes={{ class: 'contents' }} src={foto} alt={alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 40vw, 100vw" quality={65} loading="lazy" class="h-full w-full object-cover" />
+        <!-- Marcas de registro, como en el hero -->
+        <span class="pointer-events-none absolute right-3 top-3 h-8 w-8 border-r-2 border-t-2 border-brand-primary" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute bottom-3 left-3 h-8 w-8 border-b-2 border-l-2 border-brand-primary" aria-hidden="true"></span>
+      </div>
+    </figure>}
+  </div>
+</section>
+)}

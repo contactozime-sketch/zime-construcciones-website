@@ -1,0 +1,30 @@
+---
+import PageHeroImage from '../PageHeroImage.astro';
+import { site, whatsappLink } from '../../data/site';
+import { hasWhatsapp } from '../../lib/contacto';
+interface Props {
+  nombre: string; h1: string; lead: string;
+  imagen?: ImageMetadata; imagenAlt?: string; posicion?: string;
+  datos?: { etiqueta: string; valor: string }[];
+  crumbs: { name: string; href?: string }[];
+}
+const { nombre, h1, lead, imagen, imagenAlt = '', posicion, datos = [], crumbs } = Astro.props;
+---
+<PageHeroImage eyebrow="Servicio" h1={h1} lead={lead} imagen={imagen} imagenAlt={imagenAlt} posicion={posicion} crumbs={crumbs}>
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    {hasWhatsapp
+      ? <a class="btn btn-primary" href={whatsappLink(`Hola, quiero cotizar: ${nombre}`)}>Cotizar por WhatsApp</a>
+      : <a class="btn btn-primary" href="/cotizar/">Solicitar cotización</a>}
+    <a class="btn btn-outline" href={`mailto:${site.email}`}>Enviar correo</a>
+  </div>
+  {datos.length > 0 && (
+    <dl slot="footer" class="grid border-t border-white/15 pb-8 sm:grid-cols-3 sm:pb-10">
+      {datos.map((d, i) => (
+        <div class:list={['py-4 sm:px-6 sm:py-5', i > 0 && 'border-t border-white/15 sm:border-l sm:border-t-0', i === 0 && 'sm:pl-0']}>
+          <dt class="text-[0.75rem] font-semibold uppercase leading-tight tracking-[0.2em] text-brand-primary">{d.etiqueta}</dt>
+          <dd class="mt-1.5 text-base font-semibold leading-snug">{d.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</PageHeroImage>

@@ -1,0 +1,112 @@
+---
+// Filtros por servicio y estado (reflejados en la URL) + cuadrícula con tarjeta destacada y "Cargar más".
+import { getCollection } from 'astro:content';
+import CaseCard from './CaseCard.astro';
+import type { Proyecto } from '../../lib/proyectos';
+interface Props { proyectos: Proyecto[] }
+const { proyectos } = Astro.props;
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const estados = [...new Set(proyectos.map((p) => p.data.estado))].sort((a, b) => a.localeCompare(b, 'es'));
+const cuenta = (campo: 'servicio' | 'estado', v: string) => proyectos.filter((p) => p.data[campo] === v).length;
+const grupos = [
+  { clave: 'servicio', titulo: 'Servicio', chips: servicios.map((s) => ({ valor: s.id, texto: s.data.nombre })) },
+  ...(estados.length > 1 ? [{ clave: 'estado', titulo: 'Estado', chips: estados.map((e) => ({ valor: e, texto: e })) }] : []),
+];
+const PAGE = 9;
+---
+<section id="case-browser" class="section" aria-label="Proyectos" data-page={PAGE}>
+  <div class="container-x">
+    <!-- 2. Filtros (solo con JavaScript) -->
+    <div class="filters mb-8 space-y-4">
+      {grupos.map((g) => (
+        <div role="group" aria-label={`Filtrar por ${g.titulo.toLowerCase()}`} class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+          <span class="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-brand-strong sm:w-20 sm:shrink-0">{g.titulo}</span>
+          <div class="relative -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            <button type="button" class="chip" data-group={g.clave} data-value="" aria-pressed="true">Todos</button>
+            {g.chips.map((c) => (
+              <button type="button" class="chip" data-group={g.clave} data-value={c.valor} aria-pressed="false">
+                {c.texto} <span class="chip-count" aria-hidden="true">{cuenta(g.clave as 'servicio' | 'estado', c.valor)}</span>
+                <span class="sr-only">({cuenta(g.clave as 'servicio' | 'estado', c.valor)})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p id="case-count" role="status" aria-live="polite" class="mb-4 text-sm text-text-muted"></p>
+
+    <!-- 3. Cuadrícula -->
+    <h2 class="sr-only">Listado de proyectos</h2>
+    <ul id="case-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {proyectos.map((p, i) => <CaseCard p={p} featured={i === 0 && proyectos.length >= 3} delay={(i % 3) * 70} />)}
+    </ul>
+
+    <!-- Sin resultados para el filtro -->
+    <div id="case-empty" hidden class="rounded-lg border border-dashed border-border-steel bg-surface-white p-8 text-center">
+      <p class="text-lg font-semibold">No hay proyectos con este filtro.</p>
+      <p class="mt-1 text-text-muted">Pruebe otra combinación o consulte todos los casos.</p>
+      <a href="/proyectos/" class="btn btn-dark mt-5">Ver todos los proyectos</a>
+    </div>
+
+    <div class="mt-8 text-center"><button type="button" id="case-more" class="btn btn-outline-dark" hidden>Cargar más</button></div>
+  </div>
+</section>
+
+<style is:global>
+  /* Chips: 44 px de alto, texto sin cortar, foco visible */
+  .chip {
+    display: inline-flex; min-height: 2.75rem; flex-shrink: 0; scroll-snap-align: start; align-items: center; gap: 0.5rem; white-space: nowrap;
+    border: 1px solid var(--color-border-steel); border-radius: 999px; background: var(--color-surface-white); color: var(--color-text);
+    padding: 0 1rem; font-size: 0.875rem; font-weight: 600; transition: background-color 150ms, color 150ms, border-color 150ms;
+  }
+  .chip:hover { border-color: var(--color-brand-strong); }
+  .chip:focus-visible { outline: 3px solid var(--color-surface-dark); outline-offset: 2px; }
+  .chip[aria-pressed="true"] { background: var(--color-surface-dark); border-color: var(--color-surface-dark); color: var(--color-text-on-dark); }
+  .chip-count { font-size: 0.75rem; opacity: 0.8; }
+  .filters { display: none; }
+  .js .filters { display: block; }
+</style>
+
+<script>
+  const root = document.getElementById('case-browser')!;
+  const PAGE = Number(root.dataset.page);
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-case]'));
+  const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('.chip'));
+  const empty = document.getElementById('case-empty')!;
+  const more = document.getElementById('case-more') as HTMLButtonElement;
+  const count = document.getElementById('case-count')!;
+  const grid = document.getElementById('case-grid')!;
+  const state: Record<string, string> = { servicio: '', estado: '' };
+  let shown = PAGE;
+
+  const params = new URLSearchParams(location.search);
+  for (const k of Object.keys(state)) {
+    const v = params.get(k) ?? '';
+    if (chips.some((c) => c.dataset.group === k && c.dataset.value === v)) state[k] = v;
+  }
+
+  const apply = () => {
+    const match = cards.filter((c) => (!state.servicio || c.dataset.servicio === state.servicio) && (!state.estado || c.dataset.estado === state.estado));
+    const filtered = Boolean(state.servicio || state.estado);
+    const visible = match.slice(0, shown);
+    cards.forEach((c) => { c.hidden = !visible.includes(c); c.classList.remove('is-featured'); });
+    // Tarjeta destacada solo sin filtros y con al menos 3 casos (evita huecos en la cuadrícula)
+    if (!filtered && match.length >= 3) match[0].classList.add('is-featured');
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(state[c.dataset.group!] === c.dataset.value)));
+    empty.hidden = match.length > 0; grid.hidden = match.length === 0;
+    more.hidden = match.length <= shown;
+    count.textContent = match.length === 0 ? '' : `Mostrando ${visible.length} de ${match.length} ${match.length === 1 ? 'proyecto' : 'proyectos'}.`;
+    const url = new URL(location.href);
+    for (const [k, v] of Object.entries(state)) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    history.replaceState(null, '', url);
+  };
+
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const g = c.dataset.group!, v = c.dataset.value!;
+    state[g] = state[g] === v ? '' : v; // pulsar de nuevo el chip activo lo desactiva
+    shown = PAGE; apply();
+  }));
+  more.addEventListener('click', () => { shown += PAGE; apply(); });
+  apply();
+</script>
