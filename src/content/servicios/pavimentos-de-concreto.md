@@ -59,7 +59,7 @@ faq:
     a: "El concreto se contrae al fraguar y se puede agrietar. Las juntas son cortes planeados que hacen que, si se forma una grieta, aparezca en una línea controlada y no al azar sobre la losa."
   - q: "¿Qué necesita Zime para cotizar un pavimento?"
     a: "Ubicación, superficie aproximada, tipo de vehículos que circularán y condición actual del terreno. Si tiene planos o fotos, ayudan. La cotización se prepara según el alcance."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluye la pavimentación con concreto"
   tipos: "Pavimento para patios, accesos y vialidades"

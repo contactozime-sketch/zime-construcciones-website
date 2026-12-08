@@ -71,7 +71,7 @@ faq:
     a: "En muchos casos sí. Primero se revisa la estructura actual y su cimentación para confirmar que soportan la ampliación. Si no, se refuerzan los elementos necesarios."
   - q: "¿Cuánto tarda la fabricación y el montaje?"
     a: "Depende del tonelaje, la complejidad y el estado de la cimentación. El plazo se define por escrito al cotizar."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluye la fabricación y el montaje"
   tipos: "Naves industriales, techumbres metálicas y otros proyectos"

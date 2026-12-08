@@ -74,7 +74,7 @@ faq:
     a: "Depende del sistema aplicado y de las condiciones del sitio. Se indica por escrito al cotizar."
   - q: "¿Qué sistema conviene para mi nave?"
     a: "Depende del tránsito, las cargas, los derrames posibles y la limpieza que requiera el área. Por eso se pregunta el uso antes de cotizar."
-borrador: true
+borrador: false
 ---
 
 El piso de una nave recibe todo: tránsito, cargas, derrames y limpieza diaria. Zime aplica pisos epóxicos en naves, bodegas y talleres de Melchor Ocampo, el Estado de México y toda la república.

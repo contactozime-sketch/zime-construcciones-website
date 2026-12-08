@@ -65,7 +65,7 @@ faq:
     a: "No. Cualquier corte o perforación se hace antes del templado, por eso las medidas se confirman antes de fabricar."
   - q: "¿Cuánto tarda la fabricación y la instalación?"
     a: "Depende de la cantidad y tipo de piezas. El plazo se define por escrito al cotizar."
-borrador: true
+borrador: false
 ---
 
 La cancelería de cristal templado cierra, divide y protege un espacio sin quitarle luz. Zime instala ventanas, puertas, canceles y barandales de cristal templado en Melchor Ocampo, el Estado de México y toda la república. En todos los casos se utiliza cristal templado.

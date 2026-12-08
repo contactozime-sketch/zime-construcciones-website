@@ -64,7 +64,7 @@ faq:
     a: "Depende del tipo de obra y su alcance. Descríbanos el proyecto y le decimos si podemos tomarlo."
   - q: "¿Cómo se cotiza una obra civil?"
     a: "Con un presupuesto por conceptos, con cantidades, materiales y exclusiones. La cotización se prepara según el alcance. No damos cifras sin conocer el proyecto."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluye la obra civil"
   tipos: "Urbanización, infraestructura urbana y edificación"

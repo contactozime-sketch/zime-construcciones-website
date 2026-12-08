@@ -58,7 +58,7 @@ faq:
     a: "Sí, con láminas translúcidas colocadas en el patrón que defina el proyecto."
   - q: "¿Qué necesito para cotizar una cubierta?"
     a: "Superficie aproximada, tipo de estructura de apoyo, ubicación y si hay lámina anterior por retirar. La cotización se prepara según el alcance."
-borrador: true
+borrador: false
 ---
 
 La lámina cubre la nave, pero el trabajo se juega en los detalles: traslapes, sellos, fijaciones, pendientes y bajadas pluviales. Una cubierta mal fijada se levanta con el primer viento fuerte; una mal sellada gotea donde menos conviene.

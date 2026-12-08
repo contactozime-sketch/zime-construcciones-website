@@ -58,7 +58,7 @@ faq:
     a: "Sí. Se pacta un programa de visitas y trabajos por periodos, con alcance definido."
   - q: "¿Qué necesito para solicitar un diagnóstico?"
     a: "Ubicación de la instalación, tipo de elementos a revisar (pavimento, estructura, muros) y una descripción de los problemas que haya notado. Fotos ayudan. La cotización se prepara según el alcance."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluye el mantenimiento de pavimentos y estructuras"
   tipos: "Tipos de proyecto de mantenimiento de obra civil"

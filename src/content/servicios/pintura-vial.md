@@ -47,7 +47,7 @@ faq:
     a: "Sí. Los permisos necesarios se revisan antes de cotizar. En estacionamientos, patios y vialidades internas, trabajamos con acuerdo previo de acceso."
   - q: "¿Cada cuánto se debe repintar?"
     a: "Depende del volumen de tránsito, del clima y del tipo de pintura. Las zonas de giro y frenado se desgastan antes. Una revisión periódica permite repintar solo lo necesario."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluye la señalización horizontal"
   tipos: "Marcado de carreteras, estacionamientos y patios de maniobra"

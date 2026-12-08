@@ -76,7 +76,7 @@ faq:
     a: "Sí, Zime elabora la ingeniería estructural. Si usted ya cuenta con planos y memoria de cálculo, se trabaja sobre ese proyecto."
   - q: "¿Cuánto tarda la construcción de una nave?"
     a: "Depende de las dimensiones, el terreno y el alcance. El plazo se define por escrito al cotizar."
-borrador: true
+borrador: false
 ---
 
 Una nave industrial reúne varias obras en una: preparar el terreno, cimentar, montar el acero, cubrir y colar el piso. Zime construye naves industriales y bodegas en Melchor Ocampo, el Estado de México y toda la república, y puede encargarse de la obra completa o de las etapas que usted necesite.

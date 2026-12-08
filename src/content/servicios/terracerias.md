@@ -61,7 +61,7 @@ faq:
     a: "Puede venir del propio corte del terreno, si sirve, o de bancos de material. El proyecto indica qué calidad se requiere. En la cotización se especifica qué material se usará y de dónde."
   - q: "¿Qué datos necesito para pedir una cotización de terracerías?"
     a: "Ubicación del terreno, superficie aproximada y para qué se usará después: nave, pavimento, desarrollo. Con topografía o planos se afina el volumen de corte y relleno. La cotización se prepara según el alcance."
-borrador: true
+borrador: false
 encabezados:
   incluye: "Qué incluyen los trabajos de terracería"
   tipos: "Tipos de proyecto de movimiento de tierras"
