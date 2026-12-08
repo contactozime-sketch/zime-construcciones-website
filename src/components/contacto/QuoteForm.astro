@@ -1,140 +1,326 @@
 ---
 // Formulario de cotización (solo datos, sin archivos). Endpoint: Formspree vía PUBLIC_FORMSPREE_ID (nunca en el código).
 // Sin ID: en producción muestra solo WhatsApp y correo; en desarrollo muestra el formulario con un aviso.
-import { getCollection } from 'astro:content';
-import { site, whatsappLink } from '../../data/site';
-import { hasWhatsapp } from '../../lib/contacto';
-interface Props { compact?: boolean }
+import { getCollection } from "astro:content";
+import { site, whatsappLink } from "../../data/site";
+import { hasWhatsapp } from "../../lib/contacto";
+interface Props {
+  compact?: boolean;
+}
 const { compact = false } = Astro.props;
-const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const servicios = (await getCollection("servicios")).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
 const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
-const action = formId ? `https://formspree.io/f/${formId}` : '';
+const action = formId ? `https://formspree.io/f/${formId}` : "";
 const showForm = Boolean(formId) || import.meta.env.DEV;
 
-type F = { name: string; label: string; type?: string; required?: boolean; auto?: string; mode?: string; full?: boolean; kind?: 'select' | 'textarea'; hint?: string };
+type F = {
+  name: string;
+  label: string;
+  type?: string;
+  required?: boolean;
+  auto?: string;
+  mode?: string;
+  full?: boolean;
+  kind?: "select" | "textarea";
+  hint?: string;
+};
 const campos: F[] = [
-  { name: 'nombre', label: 'Nombre', required: true, auto: 'name' },
-  { name: 'empresa', label: 'Empresa o institución', auto: 'organization' },
-  { name: 'telefono', label: 'Teléfono', type: 'tel', auto: 'tel', mode: 'tel' },
-  { name: 'email', label: 'Correo', type: 'email', required: true, auto: 'email', mode: 'email' },
-  { name: 'servicio', label: 'Tipo de servicio', kind: 'select' },
-  { name: 'ubicacion', label: 'Municipio o ubicación de la obra', auto: 'off' },
-  ...(compact ? [] : [
-    { name: 'superficie', label: 'Superficie o dimensiones aproximadas' } as F,
-    { name: 'fecha', label: 'Fecha en que necesita iniciar', type: 'date' } as F,
-  ]),
-  { name: 'mensaje', label: 'Cuéntenos de su obra', kind: 'textarea', required: true, full: true,
-    hint: 'Planos, fotos o croquis: envíelos por correo después de esta solicitud.' },
+  { name: "nombre", label: "Nombre", required: true, auto: "name" },
+  { name: "empresa", label: "Empresa o institución", auto: "organization" },
+  {
+    name: "telefono",
+    label: "Teléfono",
+    type: "tel",
+    auto: "tel",
+    mode: "tel",
+  },
+  {
+    name: "email",
+    label: "Correo",
+    type: "email",
+    required: true,
+    auto: "email",
+    mode: "email",
+  },
+  { name: "servicio", label: "Tipo de servicio", kind: "select" },
+  { name: "ubicacion", label: "Municipio o ubicación de la obra", auto: "off" },
+  ...(compact
+    ? []
+    : [
+        {
+          name: "superficie",
+          label: "Superficie o dimensiones aproximadas",
+        } as F,
+        {
+          name: "fecha",
+          label: "Fecha en que necesita iniciar",
+          type: "date",
+        } as F,
+      ]),
+  {
+    name: "mensaje",
+    label: "Cuéntenos de su obra",
+    kind: "textarea",
+    required: true,
+    full: true,
+    hint: "Planos, fotos o croquis: envíelos por correo después de esta solicitud.",
+  },
 ];
 ---
+
 <div id="cotizar" class="scroll-mt-24">
-{showForm ? (
-  <form id="quote-form" method="POST" action={action} novalidate class="on-light rounded-lg bg-surface p-6 text-text sm:p-8" aria-labelledby="quote-title">
-    <h2 id="quote-title" class="text-2xl sm:text-3xl">Solicitar cotización</h2>
-    <p class="mt-1 text-sm text-text-muted">Los campos con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+  {showForm ? (
+    <form
+      id="quote-form"
+      method="POST"
+      action={action}
+      novalidate
+      class="on-light rounded-lg bg-surface p-6 text-text sm:p-8"
+      aria-labelledby="quote-title"
+    >
+      <h2 id="quote-title" class="text-2xl sm:text-3xl">
+        Solicitar cotización
+      </h2>
+      <p class="mt-1 text-sm text-text-muted">
+        Los campos con <span aria-hidden="true">*</span>
+        <span class="sr-only">asterisco</span> son obligatorios.
+      </p>
 
-    <div class="mt-6 grid gap-5 sm:grid-cols-2">
-      {campos.map((c) => (
-        <div class:list={['field', c.full && 'sm:col-span-2']}>
-          <label for={`f-${c.name}`}>{c.label}{c.required && ' *'}</label>
-          {c.kind === 'select' ? (
-            <select id={`f-${c.name}`} name={c.name}>
-              <option value="">Seleccione…</option>
-              {servicios.map((s) => <option value={s.data.nombre} data-slug={s.id}>{s.data.nombre}</option>)}
-              <option value="Otro">Otro</option>
-            </select>
-          ) : c.kind === 'textarea' ? (
-            <textarea id={`f-${c.name}`} name={c.name} rows="5" required={c.required} aria-describedby={c.hint ? `f-${c.name}-hint` : undefined}></textarea>
-          ) : (
-            <input id={`f-${c.name}`} name={c.name} type={c.type ?? 'text'} required={c.required} autocomplete={c.auto} inputmode={c.mode} />
-          )}
-          {c.hint && <p id={`f-${c.name}-hint`} class="text-xs font-normal text-text-muted">{c.hint}</p>}
-          <p class="err" id={`f-${c.name}-err`} hidden></p>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2">
+        {campos.map((c) => (
+          <div class:list={["field", c.full && "sm:col-span-2"]}>
+            <label for={`f-${c.name}`}>
+              {c.label}
+              {c.required && " *"}
+            </label>
+            {c.kind === "select" ? (
+              <select id={`f-${c.name}`} name={c.name}>
+                <option value="">Seleccione…</option>
+                {servicios.map((s) => (
+                  <option value={s.data.nombre} data-slug={s.id}>
+                    {s.data.nombre}
+                  </option>
+                ))}
+                <option value="Otro">Otro</option>
+              </select>
+            ) : c.kind === "textarea" ? (
+              <textarea
+                id={`f-${c.name}`}
+                name={c.name}
+                rows="5"
+                required={c.required}
+                aria-describedby={c.hint ? `f-${c.name}-hint` : undefined}
+              ></textarea>
+            ) : (
+              <input
+                id={`f-${c.name}`}
+                name={c.name}
+                type={c.type ?? "text"}
+                required={c.required}
+                autocomplete={c.auto}
+                inputmode={c.mode}
+              />
+            )}
+            {c.hint && (
+              <p
+                id={`f-${c.name}-hint`}
+                class="text-xs font-normal text-text-muted"
+              >
+                {c.hint}
+              </p>
+            )}
+            <p class="err" id={`f-${c.name}-err`} hidden></p>
+          </div>
+        ))}
+      </div>
+
+      {site.avisoPrivacidad && (
+        <div class="field mt-5">
+          <label
+            for="f-privacidad"
+            class="flex min-h-11 items-start gap-3 font-normal"
+          >
+            <input
+              id="f-privacidad"
+              name="privacidad"
+              type="checkbox"
+              value="Aceptado"
+              required
+              class="mt-1 h-5 w-5 shrink-0 accent-surface-dark"
+            />
+            <span>
+              He leído el{" "}
+              <a
+                href="/aviso-de-privacidad/"
+                target="_blank"
+                rel="noopener"
+                class="font-semibold underline underline-offset-2"
+              >
+                aviso de privacidad
+              </a>{" "}
+              *
+            </span>
+          </label>
+          <p class="err" id="f-privacidad-err" hidden></p>
         </div>
-      ))}
-    </div>
+      )}
 
-    {site.avisoPrivacidad && (
-    <div class="field mt-5">
-      <label for="f-privacidad" class="flex min-h-11 items-start gap-3 font-normal">
-        <input id="f-privacidad" name="privacidad" type="checkbox" value="Aceptado" required class="mt-1 h-5 w-5 shrink-0 accent-surface-dark" />
-        <span>He leído el <a href="/aviso-de-privacidad/" target="_blank" rel="noopener" class="font-semibold underline underline-offset-2">aviso de privacidad</a> *</span>
-      </label>
-      <p class="err" id="f-privacidad-err" hidden></p>
-    </div>
-    )}
+      <!-- Anti-spam (honeypot de Formspree) y asunto del correo -->
+      <input
+        type="text"
+        name="_gotcha"
+        tabindex="-1"
+        autocomplete="off"
+        class="hidden"
+        aria-hidden="true"
+      />
+      <input
+        type="hidden"
+        name="_subject"
+        value="Nueva solicitud de cotización — zimeconstrucciones.com.mx"
+      />
 
-    <!-- Anti-spam (honeypot de Formspree) y asunto del correo -->
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-    <input type="hidden" name="_subject" value="Nueva solicitud de cotización — zimeconstrucciones.com.mx" />
-
-    <div class="mt-6 flex flex-wrap items-center gap-4">
-      <button type="submit" class="btn btn-dark">Enviar solicitud</button>
-      <p id="form-status" role="status" aria-live="polite" tabindex="-1" class="text-sm font-semibold"></p>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <button type="submit" class="btn btn-dark cursor-pointer">
+          Enviar solicitud
+        </button>
+        <p
+          id="form-status"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          class="text-sm font-semibold"
+        ></p>
+      </div>
+      {!formId && (
+        <p class="mt-4 rounded-sm border border-dashed border-warning bg-warning-bg px-3 py-2 text-xs text-warning">
+          Pendiente: definir PUBLIC_FORMSPREE_ID en .env para activar el envío.
+          (solo visible en desarrollo)
+        </p>
+      )}
+    </form>
+  ) : (
+    <div class="on-light rounded-lg bg-surface p-6 text-text sm:p-8">
+      <h2 class="text-2xl sm:text-3xl">Solicitar cotización</h2>
+      <p class="mt-2 text-text-muted">
+        Escríbanos y le respondemos con una cotización según el alcance.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        {hasWhatsapp && (
+          <a
+            href={whatsappLink()}
+            data-wa
+            target="_blank"
+            rel="noopener"
+            class="btn btn-dark"
+          >
+            Escribir por WhatsApp
+          </a>
+        )}
+        <a href={`mailto:${site.email}`} data-mail class="btn btn-outline-dark">
+          Enviar correo
+        </a>
+      </div>
     </div>
-    {!formId && <p class="mt-4 rounded-sm border border-dashed border-warning bg-warning-bg px-3 py-2 text-xs text-warning">Pendiente: definir PUBLIC_FORMSPREE_ID en .env para activar el envío. (solo visible en desarrollo)</p>}
-  </form>
-) : (
-  <div class="on-light rounded-lg bg-surface p-6 text-text sm:p-8">
-    <h2 class="text-2xl sm:text-3xl">Solicitar cotización</h2>
-    <p class="mt-2 text-text-muted">Escríbanos y le respondemos con una cotización según el alcance.</p>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      {hasWhatsapp && <a href={whatsappLink()} data-wa target="_blank" rel="noopener" class="btn btn-dark">Escribir por WhatsApp</a>}
-      <a href={`mailto:${site.email}`} data-mail class="btn btn-outline-dark">Enviar correo</a>
-    </div>
-  </div>
-)}
+  )}
 </div>
 
 <script>
-  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
   if (form) {
     // Precarga del servicio desde ?servicio=<slug>
-    const slug = new URLSearchParams(location.search).get('servicio');
-    const sel = form.elements.namedItem('servicio') as HTMLSelectElement | null;
+    const slug = new URLSearchParams(location.search).get("servicio");
+    const sel = form.elements.namedItem("servicio") as HTMLSelectElement | null;
     if (slug && sel) {
       const opt = Array.from(sel.options).find((o) => o.dataset.slug === slug);
       if (opt) sel.value = opt.value;
     }
 
-    const status = document.getElementById('form-status')!;
-    const setStatus = (msg: string, cls: string) => { status.textContent = msg; status.className = `text-sm font-semibold ${cls}`; };
+    const status = document.getElementById("form-status")!;
+    const setStatus = (msg: string, cls: string) => {
+      status.textContent = msg;
+      status.className = `text-sm font-semibold ${cls}`;
+    };
     const msgFor = (f: HTMLInputElement) => {
-      if (f.type === 'checkbox') return 'Debe aceptar el aviso de privacidad para enviar su solicitud.';
-      if (f.type === 'email' && f.value.trim()) return 'Ingrese un correo válido, por ejemplo nombre@empresa.com.';
-      return 'Este campo es obligatorio.';
+      if (f.type === "checkbox")
+        return "Debe aceptar el aviso de privacidad para enviar su solicitud.";
+      if (f.type === "email" && f.value.trim())
+        return "Ingrese un correo válido, por ejemplo nombre@empresa.com.";
+      return "Este campo es obligatorio.";
     };
     const check = (f: HTMLInputElement) => {
       const err = document.getElementById(`${f.id}-err`)!;
-      const ok = f.type === 'checkbox' ? f.checked : f.value.trim() !== '' && f.checkValidity();
-      f.setAttribute('aria-invalid', String(!ok));
-      err.hidden = ok; err.textContent = ok ? '' : msgFor(f);
-      const ids = [document.getElementById(`${f.id}-hint`)?.id, ok ? undefined : err.id].filter(Boolean).join(' ');
-      if (ids) f.setAttribute('aria-describedby', ids); else f.removeAttribute('aria-describedby');
+      const ok =
+        f.type === "checkbox"
+          ? f.checked
+          : f.value.trim() !== "" && f.checkValidity();
+      f.setAttribute("aria-invalid", String(!ok));
+      err.hidden = ok;
+      err.textContent = ok ? "" : msgFor(f);
+      const ids = [
+        document.getElementById(`${f.id}-hint`)?.id,
+        ok ? undefined : err.id,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      if (ids) f.setAttribute("aria-describedby", ids);
+      else f.removeAttribute("aria-describedby");
       return ok;
     };
-    form.querySelectorAll<HTMLInputElement>('[required]').forEach((f) => {
-      f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
-      f.addEventListener('change', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
+    form.querySelectorAll<HTMLInputElement>("[required]").forEach((f) => {
+      f.addEventListener("input", () => {
+        if (f.getAttribute("aria-invalid") === "true") check(f);
+      });
+      f.addEventListener("change", () => {
+        if (f.getAttribute("aria-invalid") === "true") check(f);
+      });
     });
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const bad = Array.from(form.querySelectorAll<HTMLInputElement>('[required]')).filter((f) => !check(f));
+      const bad = Array.from(
+        form.querySelectorAll<HTMLInputElement>("[required]"),
+      ).filter((f) => !check(f));
       if (bad.length) {
         bad[0].focus();
-        setStatus(bad.length === 1 ? 'Revise el campo marcado.' : `Revise los ${bad.length} campos marcados.`, 'text-danger');
+        setStatus(
+          bad.length === 1
+            ? "Revise el campo marcado."
+            : `Revise los ${bad.length} campos marcados.`,
+          "text-danger",
+        );
         return;
       }
-      if (!form.action || form.action === location.href) { setStatus('El envío aún no está configurado.', 'text-warning'); return; }
-      setStatus('Enviando…', 'text-text-muted');
-      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!; btn.disabled = true;
+      if (!form.action || form.action === location.href) {
+        setStatus("El envío aún no está configurado.", "text-warning");
+        return;
+      }
+      setStatus("Enviando…", "text-text-muted");
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      btn.disabled = true;
       try {
-        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const r = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
         if (!r.ok) throw new Error();
-        form.reset(); setStatus('Gracias. Recibimos su solicitud y le responderemos pronto.', 'text-success'); status.focus();
-      } catch { setStatus('No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.', 'text-danger'); }
-      finally { btn.disabled = false; }
+        form.reset();
+        setStatus(
+          "Gracias. Recibimos su solicitud y le responderemos pronto.",
+          "text-success",
+        );
+        status.focus();
+      } catch {
+        setStatus(
+          "No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.",
+          "text-danger",
+        );
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
 </script>

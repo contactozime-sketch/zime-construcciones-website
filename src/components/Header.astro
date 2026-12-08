@@ -5,8 +5,8 @@ import logoAmarillo from '../assets/images/logo-barra-amarillo.webp';
 import { getCollection } from 'astro:content';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 const path = Astro.url.pathname;
-// Sobre un hero con imagen (home, nosotros, contacto, cotizar y páginas de servicio) la barra es transparente; al bajar, o en otras páginas, es amarilla.
-const overHero = path === '/' || ['/nosotros/', '/contacto/', '/cotizar/'].includes(path) || /^\/proyectos\/([^/]+\/)?$/.test(path) || /^\/servicios\/[^/]+\/$/.test(path);
+// Sobre un hero con imagen (home, servicios, proyectos, nosotros, contacto, cotizar y páginas de servicio) la barra es transparente; al bajar, o en otras páginas, es amarilla.
+const overHero = path === '/' || ['/servicios/', '/nosotros/', '/contacto/', '/cotizar/'].includes(path) || /^\/proyectos\/([^/]+\/)?$/.test(path) || /^\/servicios\/[^/]+\/$/.test(path);
 const links = [
   { href: '/proyectos/', label: 'Proyectos' },
   { href: '/nosotros/', label: 'Nosotros' },

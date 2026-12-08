@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
+import PageHeroImage from '../../components/PageHeroImage.astro';
 import ServiceList from '../../components/ServiceList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
+import hero from '../../assets/images/servicios/estructura-metalica.jpg';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 ---
 <Base title="Servicios de Construcción en Melchor Ocampo | Zime" description="Pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial en el Estado de México.">
-  <PageHero eyebrow="Servicios" title="Servicios de construcción en Melchor Ocampo y el Estado de México" lead="Zime Construcciones ejecuta diez tipos de obra. Puede contratar uno solo o combinarlos en un mismo proyecto. Aquí encuentra qué incluye cada servicio y en qué casos se aplica." />
+  <PageHeroImage eyebrow="Servicios" h1="Servicios de construcción en Melchor Ocampo y el Estado de México" lead="Zime Construcciones ejecuta diez tipos de obra. Puede contratar uno solo o combinarlos en un mismo proyecto. Aquí encuentra qué incluye cada servicio y en qué casos se aplica."
+    imagen={hero} imagenAlt="Montaje de estructura metálica y cubierta" crumbs={[{ name: 'Inicio', href: '/' }, { name: 'Servicios' }]} />
   <section class="section">
     <div class="container-x"><ServiceList servicios={servicios} heading="h2" /></div>
   </section>
