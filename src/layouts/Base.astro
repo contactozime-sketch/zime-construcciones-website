@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-sans/latin-600';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { mapsLink } from '../lib/contacto';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../data/site';
 interface Props { title: string; description: string; image?: string; noindex?: boolean; jsonLd?: object[] }
@@ -19,6 +20,7 @@ const organization = {
   address: site.address
     ? { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.postalCode, addressCountry: 'MX' }
     : { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'MX' },
+  hasMap: mapsLink,
   areaServed: [{ '@type': 'City', name: 'Melchor Ocampo' }, { '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }], ...(site.social.length && { sameAs: site.social }),
 };
 ---

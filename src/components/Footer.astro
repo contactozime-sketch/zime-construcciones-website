@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/images/logo.webp';
 import { getCollection } from 'astro:content';
 import { site, whatsappLink } from '../data/site';
+import { mapsLink } from '../lib/contacto';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 const pending = (v?: string | null) => !v || v.startsWith('[');
 const a = 'inline-flex min-h-11 items-center hover:text-brand-primary transition-colors duration-150';
@@ -37,6 +38,7 @@ const h = 'mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-bra
         <li><a class={`${a} break-words`} href={`mailto:${site.email}`}>{site.email}</a></li>
         {!pending(site.phone) && <li class="flex min-h-11 items-center">Tel: {site.phone}</li>}
         {!pending(site.whatsapp) && <li class="flex min-h-11 items-center"><a href={whatsappLink()} class={a}>WhatsApp</a></li>}
+        <li><a href={mapsLink} target="_blank" rel="noopener" class={a}>Ver en Google Maps</a></li>
       </ul>
     </div>
   </div>

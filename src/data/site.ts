@@ -5,8 +5,8 @@ export const site = {
   legalName: '[dato pendiente]',
   url: 'https://zimeconstrucciones.com.mx',
   email: 'contacto@zimeconstrucciones.com.mx',
-  phone: '[dato pendiente]',
-  whatsapp: '[dato pendiente]', // formato 52XXXXXXXXXX
+  phone: '55 4571 5557',
+  whatsapp: '525545715557', // formato 52XXXXXXXXXX
   address: {
     street: 'Calle Dolores s/n, local 10, Visitación', city: 'Melchor Ocampo', state: 'Estado de México', postalCode: '54890',
   } as null | {
