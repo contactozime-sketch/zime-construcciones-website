@@ -93,7 +93,6 @@ const jsonLd = [
   },
 ];
 const msg = `Hola, quiero cotizar: ${d.nombre}`;
-// Encabezado de sección reutilizable
 const eyebrowCls = "eyebrow";
 ---
 
@@ -112,6 +111,8 @@ const eyebrowCls = "eyebrow";
     imagenAlt={d.imagenAlt}
     posicion={d.imagenPosicion}
     datos={d.datosClave}
+    incluye={d.incluye}
+    tipos={d.tiposDeProyecto}
     crumbs={crumbs}
   />
 

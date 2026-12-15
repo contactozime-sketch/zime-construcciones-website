@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: { etiqueta: string; valor: string }[];
+  grande?: boolean;
+}
+const { items, grande = false } = Astro.props;
+const cols = ({ 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-4' } as Record<number, string>)[items.length] ?? 'sm:grid-cols-3';
+---
+<dl class:list={['grid border-t border-white/15 pb-8 sm:pb-10', cols]}>
+  {items.map((d, i) => (
+    <div class:list={['py-4 sm:px-6 sm:py-5', i > 0 && 'border-t border-white/15 sm:border-l sm:border-t-0', i === 0 && 'sm:pl-0']}>
+      <dt class="text-[0.75rem] font-semibold uppercase leading-tight tracking-[0.2em] text-brand-primary">{d.etiqueta}</dt>
+      <dd class:list={['mt-1.5 font-semibold leading-snug', grande ? 'text-xl sm:text-xl' : 'text-base']}>{d.valor}</dd>
+    </div>
+  ))}
+</dl>

@@ -14,7 +14,6 @@ const hero = fotoIndice('hero');
 const og = hero ? (await getImage({ src: hero, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src : undefined;
 const url = `${site.url}/proyectos/`;
 const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Proyectos' }];
-// Con menos de 3 casos reales la página se queda sin indexar (y fuera del sitemap: ver astro.config.mjs)
 const noindex = !esIndexable(proyectos);
 
 const jsonLd = [
@@ -31,7 +30,6 @@ const jsonLd = [
     imagen={hero} imagenAlt="Obra ejecutada por Zime Construcciones" crumbs={crumbs}
     placeholder="PLACEHOLDER: foto de obra de Zime en src/assets/images/proyectos/hero.jpg (solo visible en desarrollo)" />
 
-  {/* Estado vacío (sin casos): solo texto breve, sin marcadores públicos */}
   {proyectos.length > 0
     ? <CaseBrowser proyectos={proyectos} />
     : (
