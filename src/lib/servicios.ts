@@ -14,6 +14,29 @@ export const isPending = (v?: string | null) => !v || v.trim().startsWith('[');
 
 export const areasDeServicios = [
   {
+    nombre: 'Obra Civil e Infraestructura',
+    descripcion: 'Preparación de terreno, urbanización, pavimentos y mantenimiento de infraestructura.',
+    slugs: [
+      'pavimentos-de-concreto',
+      'terracerias',
+      'mantenimientos',
+      'obra-civil',
+      'pintura-vial',
+    ],
+  },
+  {
+    nombre: 'Construcción Industrial',
+    descripcion: 'Soluciones para naves, bodegas, talleres y recintos industriales.',
+    slugs: [
+      'naves-industriales',
+      'estructura-metalica',
+      'laminacion',
+      'pintura-vial',
+      'pisos-epoxicos',
+      'instalaciones-electricas',
+    ],
+  },
+  {
     nombre: 'Sector Salud',
     descripcion: 'Construcción, remodelación y equipamiento de clínicas y espacios de atención médica.',
     slugs: [
@@ -60,29 +83,6 @@ export const areasDeServicios = [
       'pintura',
       'tablaroca',
       'canceleria-de-cristal-templado',
-    ],
-  },
-  {
-    nombre: 'Obra Civil e Infraestructura',
-    descripcion: 'Preparación de terreno, urbanización, pavimentos y mantenimiento de infraestructura.',
-    slugs: [
-      'obra-civil',
-      'terracerias',
-      'pavimentos-de-concreto',
-      'pintura-vial',
-      'mantenimientos',
-    ],
-  },
-  {
-    nombre: 'Construcción Industrial',
-    descripcion: 'Soluciones para naves, bodegas, talleres y recintos industriales.',
-    slugs: [
-      'naves-industriales',
-      'estructura-metalica',
-      'laminacion',
-      'pisos-epoxicos',
-      'instalaciones-electricas',
-      'pintura-vial',
     ],
   },
 ] as const;
