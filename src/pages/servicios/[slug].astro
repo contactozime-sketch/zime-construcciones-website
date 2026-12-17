@@ -63,8 +63,6 @@ const jsonLd = [
     ...(og && { image: new URL(og, site.url).href }),
     provider: { "@type": "Organization", name: site.name, url: site.url },
     areaServed: [
-      { "@type": "City", name: "Melchor Ocampo" },
-      { "@type": "AdministrativeArea", name: "Estado de México" },
       { "@type": "Country", name: "México" },
     ],
   },

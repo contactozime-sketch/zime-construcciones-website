@@ -1,14 +1,14 @@
 ---
 nombre: "Diseño arquitectónico"
-h1: "Diseño arquitectónico para casas y locales en Melchor Ocampo y el Estado de México"
+h1: "Diseño arquitectónico para casas y locales en toda la República Mexicana"
 orden: 13
-title: "Diseño Arquitectónico en Melchor Ocampo | Zime"
-metaDescription: "Diseño arquitectónico para casas, ampliaciones y locales en Melchor Ocampo y el Estado de México. Del planteamiento a los planos para construir."
+title: "Diseño Arquitectónico en México | Zime"
+metaDescription: "Diseño arquitectónico para casas, ampliaciones y locales en Toda la República Mexicana. Del planteamiento a los planos para construir."
 descripcionCorta: "Proyecto y planos para construir, ampliar o remodelar, pensados desde la obra."
-keywordPrincipal: "diseño arquitectónico Melchor Ocampo"
+keywordPrincipal: "diseño arquitectónico México"
 keywordsSecundarias:
   - "proyecto arquitectónico"
-  - "planos arquitectónicos Estado de México"
+  - "planos arquitectónicos México"
   - "diseño de casas y locales"
   - "planos de casa habitación"
 incluye:
@@ -45,7 +45,7 @@ imagenAlt: "Planos de corte X-X' y Y-Y' de una casa habitación de dos niveles, 
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales y ampliaciones" }
   - { etiqueta: "Alcance típico", valor: "Proyecto y planos" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "diseno-arquitectonico-galeria-1.jpg"
     alt: "Planos de corte X-X' y Y-Y' de una casa habitación de dos niveles, con sala, comedor, cocina, recámaras, terraza y cochera en planta baja" # CONFIRMAR
@@ -69,6 +69,6 @@ borrador: false
 
 Un buen proyecto ahorra dinero en obra. Antes de tirar un muro o levantar una losa, el plano debe responder qué se construye, dónde y con qué criterio. El diseño arquitectónico de Zime parte de lo que usted necesita y de lo que el terreno o el inmueble permiten.
 
-Trabajamos casas nuevas, ampliaciones, remodelaciones y locales en Melchor Ocampo y el Estado de México. Revisamos sus necesidades, proponemos una distribución y la ajustamos con usted hasta que el proyecto le convenza. Cuando está aprobado, podemos continuar con la construcción con el mismo equipo, lo que evita pasar planos de una empresa a otra y perder información en el camino.
+Trabajamos casas nuevas, ampliaciones, remodelaciones y locales en Toda la República Mexicana. Revisamos sus necesidades, proponemos una distribución y la ajustamos con usted hasta que el proyecto le convenza. Cuando está aprobado, podemos continuar con la construcción con el mismo equipo, lo que evita pasar planos de una empresa a otra y perder información en el camino.
 
 Cada proyecto se cotiza según el alcance. Así sabe desde el inicio qué recibe, cuánto tiempo toma y cómo se va a construir.

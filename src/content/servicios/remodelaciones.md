@@ -1,15 +1,15 @@
 ---
 nombre: "Remodelaciones"
-h1: "Remodelaciones en Melchor Ocampo y el Estado de México"
+h1: "Remodelaciones en toda la República Mexicana"
 orden: 14
-title: "Remodelaciones en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Remodelación de casas, locales y oficinas en Melchor Ocampo y el Estado de México: obra, instalaciones y acabados con un solo responsable."
+title: "Remodelaciones en México | Zime Construcciones"
+metaDescription: "Remodelación de casas, locales y oficinas en toda la República Mexicana: obra, instalaciones y acabados con un solo responsable."
 descripcionCorta: "Remodelación de casas, locales y oficinas, de la demolición al acabado."
-keywordPrincipal: "remodelaciones Melchor Ocampo"
+keywordPrincipal: "remodelaciones México"
 keywordsSecundarias:
   - "remodelación de casas"
   - "remodelación de locales"
-  - "remodelación de oficinas Estado de México"
+  - "remodelación de oficinas México"
   - "remodelación de patios y terrazas"
 incluye:
   - "Visita y levantamiento del inmueble."
@@ -47,7 +47,7 @@ imagenAlt: "Comedor amplio en una oficina remodelada, con mesas blancas, sillas 
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales y oficinas" }
   - { etiqueta: "Alcance típico", valor: "Remodelación integral o por áreas" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "remodelaciones-galeria-1.jpg"
     alt: "Patio remodelado con muro de concreto y jardineras, banca flotante de madera, losas de concreto sobre pasto, deck de madera y pérgola de acero con duela sobre un comedor exterior"
@@ -67,7 +67,7 @@ faq:
 borrador: false
 ---
 
-Remodelar implica varios oficios al mismo tiempo: albañilería, plomería, electricidad, pintura y acabados. Zime los coordina en Melchor Ocampo y el Estado de México para que usted trate con un solo responsable, ya sea en una casa, un local, una oficina o un área exterior.
+Remodelar implica varios oficios al mismo tiempo: albañilería, plomería, electricidad, pintura y acabados. Zime los coordina en toda la República Mexicana para que usted trate con un solo responsable, ya sea en una casa, un local, una oficina o un área exterior.
 
 Se trabaja con una visita al inmueble y un presupuesto por conceptos. El orden importa: primero la demolición y las instalaciones, después los acabados y al final el mobiliario y los detalles.
 

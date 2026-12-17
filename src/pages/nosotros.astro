@@ -28,7 +28,7 @@ const organization = {
   ...(!isPending(site.phone) && { telephone: site.phone }),
   ...(site.address && { address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.postalCode, addressCountry: 'MX' } }),
   ...(!site.address && { address: { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'MX' } }),
-  areaServed: [{ '@type': 'City', name: 'Melchor Ocampo' }, { '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }],
+  areaServed: [{ '@type': 'Country', name: 'México' }],
   ...(site.social.length && { sameAs: site.social }),
 };
 const jsonLd = [

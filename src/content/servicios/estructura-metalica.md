@@ -1,13 +1,13 @@
 ---
 nombre: "Estructura metálica"
-h1: "Estructura metálica en Melchor Ocampo y el Estado de México: fabricación y montaje"
+h1: "Estructura metálica en toda la República Mexicana: fabricación y montaje"
 orden: 3
-title: "Estructura Metálica en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Fabricación y montaje de estructura metálica para naves, techumbres y edificaciones en Melchor Ocampo y el Estado de México. Solicite cotización."
+title: "Estructura Metálica en México | Zime Construcciones"
+metaDescription: "Fabricación y montaje de estructura metálica para naves, techumbres y edificaciones en Toda la República Mexicana. Solicite cotización."
 descripcionCorta: "Fabricación y montaje de naves, techumbres y entrepisos. Del plano al montaje en sitio."
-keywordPrincipal: "estructura metálica Melchor Ocampo"
+keywordPrincipal: "estructura metálica México"
 keywordsSecundarias:
-  - "estructura metálica Estado de México"
+  - "estructura metálica México"
   - "fabricación y montaje de estructura metálica en México"
   - "naves industriales"
   - "techumbres metálicas"
@@ -37,11 +37,11 @@ imagenAlt: "Cubierta de estructura metálica vista desde abajo, con trabajadores
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Naves, techumbres y entrepisos" }
   - { etiqueta: "Alcance típico", valor: "Fabricación, transporte y montaje" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 fichaTecnica:
   - { etiqueta: "Protección", valor: "Recubrimiento anticorrosivo y pintura, según el ambiente de la obra." }
   - { etiqueta: "Montaje", valor: "Con grúa o equipo según el caso." }
-  - { etiqueta: "Cobertura", valor: "Melchor Ocampo, Estado de México y toda la república." }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 proceso:
   - titulo: "Revisión de planos y lista de materiales"
     texto: "Se revisa el proyecto estructural del cliente y se define la lista de materiales."
@@ -78,7 +78,7 @@ encabezados:
   beneficios: "Beneficios de la estructura metálica"
 ---
 
-Una nave, una techumbre o un entrepiso metálico se decide en el plano y se confirma en el montaje. Zime fabrica y monta estructura metálica en Melchor Ocampo, el Estado de México y toda la república, a partir del proyecto estructural del cliente o del que Zime desarrolle.
+Una nave, una techumbre o un entrepiso metálico se decide en el plano y se confirma en el montaje. Zime fabrica y monta estructura metálica en toda la República Mexicana, a partir del proyecto estructural del cliente o del que Zime desarrolle.
 
 Los elementos se habilitan, sueldan y reciben protección contra corrosión antes de llegar a obra. En sitio, el trabajo se concentra en alinear, nivelar y fijar. Entre menos soldadura de campo, más control sobre la calidad del acabado.
 

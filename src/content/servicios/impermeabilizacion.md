@@ -1,15 +1,15 @@
 ---
 nombre: "Impermeabilización"
-h1: "Impermeabilización en Melchor Ocampo y el Estado de México"
+h1: "Impermeabilización en toda la República Mexicana"
 orden: 18
-title: "Impermeabilización de Azoteas en Melchor Ocampo | Zime"
-metaDescription: "Impermeabilización de azoteas, losas y muros en Melchor Ocampo y el Estado de México. Diagnóstico de filtraciones y aplicación del sistema. Cotización gratis."
+title: "Impermeabilización de Azoteas en México | Zime"
+metaDescription: "Impermeabilización de azoteas, losas y muros en Toda la República Mexicana. Diagnóstico de filtraciones y aplicación del sistema. Cotización gratis."
 descripcionCorta: "Impermeabilización de azoteas, losas, muros y cisternas, empezando por el origen de la filtración."
-keywordPrincipal: "impermeabilización de azoteas Melchor Ocampo"
+keywordPrincipal: "impermeabilización de azoteas México"
 keywordsSecundarias:
   - "impermeabilizante para azoteas"
   - "filtraciones en losas"
-  - "impermeabilización Estado de México"
+  - "impermeabilización México"
   - "impermeabilización de losas"
 incluye:
   - "Revisión de la azotea y detección del origen de las filtraciones."
@@ -45,7 +45,7 @@ imagenAlt: "Azotea impermeabilizada con recubrimiento rojo continuo y petos blan
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, edificios e industria" }
   - { etiqueta: "Alcance típico", valor: "Azoteas, losas y muros" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "impermeabilizacion-galeria-1.jpg"
     alt: "Azotea impermeabilizada con recubrimiento rojo continuo y petos blancos, con un tendedero metálico y edificios al fondo"
@@ -63,7 +63,7 @@ faq:
 borrador: false
 ---
 
-La impermeabilización es la capa que impide que el agua de lluvia entre a la losa y, con el tiempo, dañe muros, acabados y estructura. Zime impermeabiliza azoteas, losas, terrazas, muros y cisternas en Melchor Ocampo y el Estado de México, y antes de aplicar nada busca el origen de la filtración.
+La impermeabilización es la capa que impide que el agua de lluvia entre a la losa y, con el tiempo, dañe muros, acabados y estructura. Zime impermeabiliza azoteas, losas, terrazas, muros y cisternas en toda la República Mexicana, y antes de aplicar nada busca el origen de la filtración.
 
 Lo que más pesa en la durabilidad es la preparación: limpiar la superficie, reparar grietas, sellar juntas, bajadas y encuentros con muros y petos, y aplicar después el sistema que corresponde al uso de la azotea.
 

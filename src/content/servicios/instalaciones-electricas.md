@@ -1,13 +1,13 @@
 ---
 nombre: "Instalaciones eléctricas"
-h1: "Instalaciones eléctricas en Melchor Ocampo y el Estado de México"
+h1: "Instalaciones eléctricas en toda la República Mexicana"
 orden: 23
-title: "Electricista en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Instalaciones eléctricas para naves, oficinas, locales y casas en Melchor Ocampo y el Estado de México: tableros, cableado, protecciones y control de equipos."
+title: "Instalaciones eléctricas nacionales | Zime Construcciones"
+metaDescription: "Instalaciones eléctricas para naves, oficinas, locales y casas en toda la República Mexicana: tableros, cableado, protecciones y control de equipos."
 descripcionCorta: "Tableros, cableado, protecciones y control de equipos para naves, oficinas y locales."
-keywordPrincipal: "instalaciones eléctricas Melchor Ocampo"
+keywordPrincipal: "instalaciones eléctricas en toda la República"
 keywordsSecundarias:
-  - "electricista Estado de México"
+  - "electricista en toda la República"
   - "instalación eléctrica industrial"
   - "tableros eléctricos"
   - "mantenimiento eléctrico"
@@ -45,7 +45,7 @@ imagenAlt: "Tablero de distribución de baja tensión abierto, con interruptor p
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Naves, oficinas y locales" }
   - { etiqueta: "Alcance típico", valor: "Tableros, protecciones y cableado" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "instalaciones-electricas-galeria-1.jpg"
     alt: "Tablero de distribución de baja tensión abierto, con interruptor principal, módulos de interruptores y cableado ordenado"
@@ -69,7 +69,7 @@ faq:
 borrador: true
 ---
 
-La instalación eléctrica es la red que lleva la energía a donde se necesita: tableros, protecciones, canalización, cableado y conexión de equipos. Zime la instala y la renueva en Melchor Ocampo y el Estado de México, para naves, oficinas, locales y casas, sola o dentro de una remodelación u obra nueva.
+La instalación eléctrica es la red que lleva la energía a donde se necesita: tableros, protecciones, canalización, cableado y conexión de equipos. Zime la instala y la renueva en toda la República Mexicana, para naves, oficinas, locales y casas, sola o dentro de una remodelación u obra nueva.
 
 Es una instalación que queda oculta, y por eso el orden importa. Primero se revisa el sitio y se definen las cargas, luego se arma el tablero, se canaliza y se cablea, y solo después se cierran muros y plafones. Cada circuito queda identificado y se prueba antes de entregar.
 

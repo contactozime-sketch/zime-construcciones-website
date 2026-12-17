@@ -1,15 +1,15 @@
 ---
 nombre: "Plomería"
-h1: "Plomería en Melchor Ocampo y el Estado de México"
+h1: "Plomería en toda la República Mexicana"
 orden: 19
-title: "Plomería en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Plomería en Melchor Ocampo y el Estado de México: instalación hidráulica y sanitaria, reparación de fugas y redes en obra nueva e industrial."
+title: "Plomería en México | Zime Construcciones"
+metaDescription: "Plomería en toda la República Mexicana: instalación hidráulica y sanitaria, reparación de fugas y redes en obra nueva e industrial."
 descripcionCorta: "Redes hidráulicas y sanitarias, fugas y obra nueva. Instalaciones probadas antes de cerrar."
-keywordPrincipal: "plomería Melchor Ocampo"
+keywordPrincipal: "plomería México"
 keywordsSecundarias:
   - "reparación de fugas"
   - "instalación hidráulica"
-  - "plomero Estado de México"
+  - "plomero México"
   - "instalación sanitaria"
 incluye:
   - "Revisión del sitio y localización de fugas."
@@ -45,7 +45,7 @@ imagenAlt: "Estación de regulación y medición de gas natural en un gabinete v
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales, obra nueva e industria" }
   - { etiqueta: "Alcance típico", valor: "Hidráulica y sanitaria" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "plomeria-galeria-1.jpg"
     alt: "Estación de regulación y medición de gas natural en un gabinete ventilado, con tubería amarilla, válvulas, reguladores y manómetro"
@@ -65,7 +65,7 @@ faq:
 borrador: false
 ---
 
-La plomería es la red que lleva el agua a donde se necesita y saca lo que sobra: tuberías hidráulicas y sanitarias, muebles, conexiones a cisterna, tinaco y bombas. Zime instala y repara estas redes en Melchor Ocampo y el Estado de México, solas o dentro de una remodelación u obra nueva.
+La plomería es la red que lleva el agua a donde se necesita y saca lo que sobra: tuberías hidráulicas y sanitarias, muebles, conexiones a cisterna, tinaco y bombas. Zime instala y repara estas redes en toda la República Mexicana, solas o dentro de una remodelación u obra nueva.
 
 Una fuga pequeña desperdicia agua y daña muros y pisos. Por eso se localiza el origen antes de abrir, se abre solo lo necesario y se resana al terminar. Cuando la plomería forma parte de una obra, se programa junto con la albañilería y los acabados, para que las instalaciones queden probadas antes de cerrar.
 

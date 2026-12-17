@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { areasDeServicios } from '../lib/servicios';
+import ServiceList from './ServiceList.astro';
+
+interface Props {
+  servicios: CollectionEntry<'servicios'>[];
+  heading?: 'h2' | 'h3';
+  class?: string;
+}
+
+const { servicios, heading = 'h3', class: cls } = Astro.props;
+const porSlug = new Map(servicios.map((servicio) => [servicio.id, servicio]));
+---
+<div class:list={['space-y-16', cls]}>
+  {areasDeServicios.map((area) => {
+    const serviciosDelArea = area.slugs
+      .map((slug) => porSlug.get(slug))
+      .filter((servicio): servicio is CollectionEntry<'servicios'> => Boolean(servicio))
+      .sort((a, b) => a.data.orden - b.data.orden);
+
+    return (
+      <section aria-labelledby={`area-${area.nombre.toLowerCase().replace(/\s+/g, '-')}`}>
+        <div class="max-w-3xl">
+          <h2
+            id={`area-${area.nombre.toLowerCase().replace(/\s+/g, '-')}`}
+            class="font-[family-name:var(--font-display)] text-3xl font-bold uppercase leading-tight tracking-[0.02em] sm:text-4xl"
+          >
+            {area.nombre}
+          </h2>
+          <p class="mt-3 text-text-muted">{area.descripcion}</p>
+        </div>
+        <ServiceList servicios={serviciosDelArea} heading={heading} class="mt-7" />
+      </section>
+    );
+  })}
+</div>

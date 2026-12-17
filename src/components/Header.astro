@@ -4,6 +4,10 @@ import logoOscuro from '../assets/images/logo-barra-oscuro.webp';
 import logoAmarillo from '../assets/images/logo-barra-amarillo.webp';
 import { getCollection } from 'astro:content';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+const mantenimientoResidencial = servicios.filter((s) =>
+  ['mantenimiento-correctivo', 'mantenimiento-preventivo'].includes(s.id),
+);
+const otrosServicios = servicios.filter((s) => !mantenimientoResidencial.includes(s));
 const path = Astro.url.pathname;
 // Sobre un hero con imagen (home, servicios, proyectos, nosotros, contacto, cotizar y páginas de servicio) la barra es transparente; al bajar, o en otras páginas, es amarilla.
 const overHero = path === '/' || ['/servicios/', '/nosotros/', '/contacto/', '/cotizar/'].includes(path) || /^\/proyectos\/([^/]+\/)?$/.test(path) || /^\/servicios\/[^/]+\/$/.test(path);
@@ -31,11 +35,23 @@ const link = 'hdr-link relative inline-flex min-h-11 items-center text-sm font-s
     <nav class="hidden items-center gap-6 lg:flex" aria-label="Principal">
       <div class="group relative">
         <a href="/servicios/" class={link} aria-current={active('/servicios/') ? 'page' : undefined}>Servicios</a>
-        <ul class="invisible absolute left-0 top-full w-72 rounded-b-md border border-border-soft bg-surface-white py-2 text-text opacity-0 shadow-lift transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-          {servicios.map((s) => (
-            <li><a href={`/servicios/${s.id}/`} class="dd-link block min-h-11 px-4 py-2.5 text-sm text-text hover:bg-surface-alt aria-[current=page]:font-semibold" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>
-          ))}
-        </ul>
+        <div class="invisible absolute left-0 top-full max-h-[70vh] w-72 overflow-y-auto rounded-b-md border border-border-soft bg-surface-white py-2 text-text opacity-0 shadow-lift transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <section class="border-b border-border-soft pb-2">
+            <h2 class="border-l-4 border-brand-primary bg-surface-alt px-4 py-2 text-xs font-bold uppercase leading-tight tracking-[0.08em] text-surface-dark">
+              Mantenimiento residencial
+            </h2>
+            <ul class="mt-1">
+              {mantenimientoResidencial.map((s) => (
+                <li><a href={`/servicios/${s.id}/`} class="dd-link block min-h-11 px-4 py-2.5 text-sm text-text hover:bg-surface-alt aria-[current=page]:font-semibold" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>
+              ))}
+            </ul>
+          </section>
+          <ul class="pt-1">
+            {otrosServicios.map((s) => (
+              <li><a href={`/servicios/${s.id}/`} class="dd-link block min-h-11 px-4 py-2.5 text-sm text-text hover:bg-surface-alt aria-[current=page]:font-semibold" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>
+            ))}
+          </ul>
+        </div>
       </div>
       {links.map((l) => <a href={l.href} class={link} aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>)}
       <a href="/cotizar/" class="hdr-cta btn min-h-11! py-2!">Cotizar</a>
@@ -52,8 +68,14 @@ const link = 'hdr-link relative inline-flex min-h-11 items-center text-sm font-s
   <nav id="mobile-menu" hidden class="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-border-on-dark bg-surface-dark text-text-on-dark lg:hidden" aria-label="Móvil">
     <div class="container-x py-3">
       <a href="/servicios/" class="m-link flex min-h-11 items-center font-semibold uppercase tracking-[0.08em]" aria-current={active('/servicios/') ? 'page' : undefined}>Servicios</a>
+      <section class="mb-2 border-y border-white/10 py-2">
+        <h2 class="px-1 pb-1 text-xs font-bold uppercase tracking-[0.12em] text-brand-primary">Mantenimiento residencial</h2>
+        <ul class="ml-1 border-l-2 border-brand-primary pl-4">
+          {mantenimientoResidencial.map((s) => <li><a href={`/servicios/${s.id}/`} class="m-link flex min-h-11 items-center text-sm text-text-muted-on-dark" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>)}
+        </ul>
+      </section>
       <ul class="mb-1 ml-1 border-l-2 border-brand-primary pl-4">
-        {servicios.map((s) => <li><a href={`/servicios/${s.id}/`} class="m-link flex min-h-11 items-center text-sm text-text-muted-on-dark" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>)}
+        {otrosServicios.map((s) => <li><a href={`/servicios/${s.id}/`} class="m-link flex min-h-11 items-center text-sm text-text-muted-on-dark" aria-current={path === `/servicios/${s.id}/` ? 'page' : undefined}>{s.data.nombre}</a></li>)}
       </ul>
       {links.map((l) => <a href={l.href} class="m-link flex min-h-11 items-center font-semibold uppercase tracking-[0.08em]" aria-current={active(l.href) ? 'page' : undefined}>{l.label}</a>)}
     </div>

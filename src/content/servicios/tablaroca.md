@@ -1,11 +1,11 @@
 ---
 nombre: "Tablaroca"
-h1: "Tablaroca en Melchor Ocampo y el Estado de México"
+h1: "Tablaroca en toda la República Mexicana"
 orden: 22
-title: "Tablaroca en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Instalación de tablaroca para muros, plafones y divisiones en casas, locales y oficinas en Melchor Ocampo y el Estado de México."
+title: "Tablaroca en México | Zime Construcciones"
+metaDescription: "Instalación de tablaroca para muros, plafones y divisiones en casas, locales y oficinas en toda la República Mexicana."
 descripcionCorta: "Muros divisorios, plafones y detalles en tablaroca, listos para pintar."
-keywordPrincipal: "tablaroca Melchor Ocampo"
+keywordPrincipal: "tablaroca México"
 keywordsSecundarias:
   - "muros de tablaroca"
   - "plafones de tablaroca"
@@ -45,7 +45,7 @@ imagenAlt: "Paneles de tablaroca instalados formando dos cuartos con vano de pue
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Oficinas, locales y casas" }
   - { etiqueta: "Alcance típico", valor: "Muros, plafones y divisiones" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "tablaroca-galeria-1.jpg"
     alt: "Estructura de postes y canales metálicos para muros divisorios y suspensión de plafón con alambres colgantes, dentro de una nave en obra"
@@ -65,7 +65,7 @@ faq:
 borrador: false
 ---
 
-La tablaroca es un sistema en seco: paneles de yeso sobre una estructura de perfiles metálicos que permite dividir espacios y armar plafones de forma limpia y rápida. Zime la instala en Melchor Ocampo y el Estado de México, y la deja lista para pintar.
+La tablaroca es un sistema en seco: paneles de yeso sobre una estructura de perfiles metálicos que permite dividir espacios y armar plafones de forma limpia y rápida. Zime la instala en toda la República Mexicana, y la deja lista para pintar.
 
 El orden de trabajo importa. Primero se traza, luego se arma la estructura de postes y canales, y solo después se colocan los paneles. Así se revisan niveles, vanos de puertas y espacio para instalaciones antes de cerrar el muro. Al final vienen el junteo, el resane y el lijado.
 

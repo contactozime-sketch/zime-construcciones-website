@@ -3,7 +3,7 @@
 tipo: "Nave industrial con estructura metálica (EJEMPLO)"
 servicio: "estructura-metalica"
 municipio: "[Municipio de ejemplo]"
-estado: "Estado de México"
+estado: "México"
 fecha: 2025-06-01
 clienteTipo: "[Tipo de cliente de ejemplo]"
 alcance: "[Alcance de ejemplo: fabricación y montaje de estructura]"

@@ -1,15 +1,15 @@
 ---
 nombre: "Pisos"
-h1: "Instalación de pisos en Melchor Ocampo y el Estado de México"
+h1: "Instalación de pisos en toda la República Mexicana"
 orden: 16
-title: "Instalación de Pisos en Melchor Ocampo | Zime"
-metaDescription: "Instalación de pisos para casas, locales y oficinas en Melchor Ocampo y el Estado de México: nivelación y colocación de porcelánico. Cotización gratis."
+title: "Instalación de Pisos en México | Zime"
+metaDescription: "Instalación de pisos para casas, locales y oficinas en toda la República Mexicana: nivelación y colocación de porcelánico. Cotización gratis."
 descripcionCorta: "Colocación de pisos en casas, locales y oficinas, con nivelación de la base y remates limpios."
-keywordPrincipal: "instalación de pisos Melchor Ocampo"
+keywordPrincipal: "instalación de pisos México"
 keywordsSecundarias:
   - "colocación de pisos"
   - "pisos cerámicos y porcelanato"
-  - "pisos Estado de México"
+  - "pisos México"
   - "instalación de porcelánico"
 incluye:
   - "Revisión y nivelación de la base."
@@ -44,7 +44,7 @@ imagenAlt: "Piso de porcelánico gris con veteado café, juntas finas y acabado 
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales y oficinas" }
   - { etiqueta: "Alcance típico", valor: "Preparación y colocación" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "pisos-galeria-1.jpg"
     alt: "Piso de porcelánico gris con veteado café, juntas finas y acabado brillante, en una habitación con ventana de aluminio blanco"

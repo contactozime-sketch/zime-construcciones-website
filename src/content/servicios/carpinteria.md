@@ -1,15 +1,15 @@
 ---
 nombre: "Carpintería"
-h1: "Carpintería en Melchor Ocampo y el Estado de México"
+h1: "Carpintería en toda la República Mexicana"
 orden: 20
-title: "Carpintería en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Carpintería para casas, locales y oficinas en Melchor Ocampo y el Estado de México: puertas, closets, cocinas integrales y muebles a medida."
+title: "Carpintería en México | Zime Construcciones"
+metaDescription: "Carpintería para casas, locales y oficinas en toda la República Mexicana: puertas, closets, cocinas integrales y muebles a medida."
 descripcionCorta: "Puertas, closets, cocinas y muebles de oficina a la medida."
-keywordPrincipal: "carpintería Melchor Ocampo"
+keywordPrincipal: "carpintería México"
 keywordsSecundarias:
   - "closets a medida"
   - "cocinas integrales"
-  - "puertas de madera Estado de México"
+  - "puertas de madera México"
   - "muebles de oficina a medida"
 incluye:
   - "Toma de medidas en sitio."
@@ -45,7 +45,7 @@ imagenAlt: "Mostrador de recepción con cubierta clara y frentes grises, panel d
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales y oficinas" }
   - { etiqueta: "Alcance típico", valor: "Diseño, fabricación e instalación" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "carpinteria-galeria-1.jpg"
     alt: "Mostrador de recepción con cubierta clara y frentes grises, panel de acabado tipo madera en el muro y tres sillas negras de malla"
@@ -65,7 +65,7 @@ faq:
 borrador: false
 ---
 
-La carpintería a la medida aprovecha cada espacio: puertas y marcos, closets, cocinas integrales y muebles para locales y oficinas. Zime los fabrica e instala en Melchor Ocampo y el Estado de México, y también repara y ajusta carpintería existente.
+La carpintería a la medida aprovecha cada espacio: puertas y marcos, closets, cocinas integrales y muebles para locales y oficinas. Zime los fabrica e instala en toda la República Mexicana, y también repara y ajusta carpintería existente.
 
 Un mueble a la medida se decide en el sitio. Se miden muros, vanos y desniveles, se acuerdan el diseño y el acabado, y solo entonces se fabrica. En oficinas y locales eso incluye detalles como el paso de cables en cubiertas y mostradores. <!-- CONFIRMAR -->
 

@@ -1,6 +1,6 @@
 # Textos del sitio: Zime Construcciones
 
-> **Documento desactualizado.** Es el primer borrador, con `[ciudad]` y `[estado]`. La fuente vigente son los archivos de `src/content/servicios/` y `src/pages/`, que ya usan Melchor Ocampo, Estado de México y toda la república. Úselo solo como referencia (por ejemplo, la sección de texto alternativo).
+> **Documento desactualizado.** Es el primer borrador, con `[ciudad]` y `[estado]`. La fuente vigente son los archivos de `src/content/servicios/` y `src/pages/`, que usan cobertura en toda la República Mexicana. Úselo solo como referencia (por ejemplo, la sección de texto alternativo).
 
 Trato: usted. Español de México.
 Marcadores: `[ciudad]`, `[estado]` y `[dato pendiente]` se reemplazan con datos reales antes de publicar. No se inventó ninguna cifra, cliente, certificación ni año de experiencia.

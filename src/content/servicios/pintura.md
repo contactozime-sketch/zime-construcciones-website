@@ -1,15 +1,15 @@
 ---
 nombre: "Pintura"
-h1: "Pintura de casas y locales en Melchor Ocampo y el Estado de México"
+h1: "Pintura de casas y locales en toda la República Mexicana"
 orden: 17
-title: "Pintura de Casas y Locales en Melchor Ocampo | Zime"
-metaDescription: "Pintura para casas, locales, oficinas, fachadas y naves en Melchor Ocampo y el Estado de México. Preparación de superficie, acabado limpio y cotización gratis."
+title: "Pintura de Casas y Locales en México | Zime"
+metaDescription: "Pintura para casas, locales, oficinas, fachadas y naves en Toda la República Mexicana. Preparación de superficie, acabado limpio y cotización gratis."
 descripcionCorta: "Pintura de interiores y exteriores con preparación de superficie, para que el acabado se vea parejo y dure."
-keywordPrincipal: "pintura de casas y locales Melchor Ocampo"
+keywordPrincipal: "pintura de casas y locales México"
 keywordsSecundarias:
   - "pintura de interiores"
   - "pintura de exteriores"
-  - "pintores Estado de México"
+  - "pintores México"
   - "resane de tablaroca" # CONFIRMAR
   - "pintura para fachadas"
   - "pintura para locales comerciales"
@@ -51,7 +51,7 @@ imagenAlt: "Plafón de tablaroca blanco recién resanado con cinco perforaciones
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales, oficinas y fachadas" }
   - { etiqueta: "Alcance típico", valor: "Interiores y exteriores, con preparación" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "pintura-galeria-1.jpg"
     alt: "Plafón de tablaroca blanco recién resanado con cinco perforaciones circulares para luminarias empotradas, y muro lateral con base de yeso gris" # CONFIRMAR
@@ -75,7 +75,7 @@ borrador: false
 
 Pintar bien empieza antes de abrir el bote: resanar, lijar y sellar. Por eso Zime revisa cada superficie antes de cotizar y de pintar, porque la pintura marca cualquier irregularidad y un mal acabado se nota a simple vista.
 
-Pintamos interiores y exteriores en Melchor Ocampo y el Estado de México: casas, departamentos, locales comerciales, oficinas, fachadas, naves y bodegas. Si su espacio necesita un cambio, desde una recámara hasta la fachada completa, le ayudamos a elegir el sistema y el color según el uso del lugar.
+Pintamos interiores y exteriores en toda la República Mexicana: casas, departamentos, locales comerciales, oficinas, fachadas, naves y bodegas. Si su espacio necesita un cambio, desde una recámara hasta la fachada completa, le ayudamos a elegir el sistema y el color según el uso del lugar.
 
 Cada trabajo se cotiza según el alcance, con fotos o una visita. Así sabe desde el inicio qué incluye, qué se va a preparar y cómo va a quedar el espacio al entregar.
 

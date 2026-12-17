@@ -1,11 +1,11 @@
 ---
 nombre: "Acabados"
-h1: "Acabados en Melchor Ocampo y el Estado de México"
+h1: "Acabados en toda la República Mexicana"
 orden: 15
-title: "Acabados de Construcción en Melchor Ocampo | Zime"
-metaDescription: "Acabados para casas, locales y oficinas en Melchor Ocampo y el Estado de México: aplanados, recubrimientos, pintura y detalles finales."
+title: "Acabados de Construcción en México | Zime"
+metaDescription: "Acabados para casas, locales y oficinas en toda la República Mexicana: aplanados, recubrimientos, pintura y detalles finales."
 descripcionCorta: "Aplanados, recubrimientos, plafones y detalles finales de obra."
-keywordPrincipal: "acabados de construcción Melchor Ocampo"
+keywordPrincipal: "acabados de construcción México"
 keywordsSecundarias:
   - "acabados en obra"
   - "acabados para casas"
@@ -45,7 +45,7 @@ imagenAlt: "Oficina abierta terminada con estaciones de trabajo, mamparas de vid
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Obra nueva y remodelaciones" }
   - { etiqueta: "Alcance típico", valor: "Muros, plafones y detalles finales" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "acabados-galeria-1.jpg"
     alt: "Oficina abierta terminada con estaciones de trabajo, mamparas de vidrio esmerilado, alfombra oscura y plafón abierto con luminarias lineales"
@@ -65,8 +65,7 @@ faq:
 borrador: false
 ---
 
-Los acabados son lo que usted ve y toca todos los días: muros, plafones, recubrimientos, pintura y detalles finales. Zime los ejecuta con cuidado en obra nueva y en remodelaciones, en casas, locales y oficinas de Melchor Ocampo y el Estado de México.
-
+Los acabados son lo que usted ve y toca todos los días: muros, plafones, recubrimientos, pintura y detalles finales. Zime los ejecuta con cuidado en obra nueva y en remodelaciones, en casas, locales y oficinas de Toda la República Mexicana. 
 Un buen acabado empieza antes de la pintura o del recubrimiento: se revisa la superficie, se resana, se nivela y se prepara. Después se aplica el acabado definido y, al final, se hacen los detalles y la limpieza.
 
 Se coordinan con la obra y con los demás oficios, para que cada uno entre cuando le toca. Los cambios que surjan durante el trabajo se documentan y se cotizan antes de ejecutarse.

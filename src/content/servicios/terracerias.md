@@ -1,13 +1,13 @@
 ---
 nombre: "Terracerías"
-h1: "Terracerías y movimiento de tierras en Melchor Ocampo y el Estado de México"
+h1: "Terracerías y movimiento de tierras en toda la República Mexicana"
 orden: 2
-title: "Terracerías en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Terracerías y movimiento de tierras en Melchor Ocampo y el Estado de México: despalme, nivelación, cortes y rellenos. Solicite cotización."
+title: "Terracerías en México | Zime Construcciones"
+metaDescription: "Terracerías y movimiento de tierras en toda la República Mexicana: despalme, nivelación, cortes y rellenos. Solicite cotización."
 descripcionCorta: "Despalme, cortes, rellenos y nivelación. La base sobre la que se apoya el resto de la obra."
-keywordPrincipal: "terracerías Melchor Ocampo"
+keywordPrincipal: "terracerías México"
 keywordsSecundarias:
-  - "terracerías Estado de México"
+  - "terracerías México"
   - "movimiento de tierras en México"
   - "nivelación de terreno"
   - "despalme"
@@ -42,7 +42,7 @@ imagenAlt: "Tres camiones de volteo descargando material sobre una plataforma de
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Plataformas, caminos y bases" }
   - { etiqueta: "Alcance típico", valor: "Despalme, cortes, rellenos y nivelación" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "terracerias.jpg"
     alt: "Tres camiones de volteo descargando material sobre una plataforma de tierra nivelada, junto a una autopista"
@@ -68,8 +68,7 @@ encabezados:
   beneficios: "Beneficios de unas terracerías bien ejecutadas"
 ---
 
-Casi toda obra empieza con tierra movida. Las terracerías preparan el terreno para recibir cimentaciones, pavimentos, plataformas o redes de drenaje. Si esta etapa se hace con prisa, el costo aparece después en forma de asentamientos, grietas y retrabajos. Zime ejecuta terracerías en Melchor Ocampo y el Estado de México.
-
+Casi toda obra empieza con tierra movida. Las terracerías preparan el terreno para recibir cimentaciones, pavimentos, plataformas o redes de drenaje. Si esta etapa se hace con prisa, el costo aparece después en forma de asentamientos, grietas y retrabajos. Zime ejecuta terracerías en Toda la República Mexicana. 
 Los trabajos incluyen despalme, cortes, rellenos, nivelación y compactación. También se atienden obras en toda la república. Se trabaja con maquinaria propia y contratada y con el material que el proyecto indica: de banco, del propio corte o mejorado.
 
 Los niveles se verifican con topografía. La compactación se controla por capas, porque un relleno grueso compactado de una sola vez queda flojo por dentro aunque la superficie se vea firme.

@@ -1,13 +1,13 @@
 ---
 nombre: "Mantenimientos"
-h1: "Mantenimiento de obra civil y pavimentos en Melchor Ocampo y el Estado de México"
+h1: "Mantenimiento de obra civil y pavimentos en toda la República Mexicana"
 orden: 5
-title: "Mantenimiento de Obra Civil en Melchor Ocampo | Zime"
-metaDescription: "Mantenimiento preventivo y correctivo de pavimentos, estructuras y obra civil para empresas e instituciones en Melchor Ocampo y el Estado de México."
+title: "Mantenimiento de Obra Civil en México | Zime"
+metaDescription: "Mantenimiento preventivo y correctivo de pavimentos, estructuras y obra civil para empresas e instituciones en toda la República Mexicana."
 descripcionCorta: "Mantenimiento preventivo y correctivo de pavimentos, estructuras y obra civil existente."
-keywordPrincipal: "mantenimiento de obra civil Melchor Ocampo"
+keywordPrincipal: "mantenimiento de obra civil México"
 keywordsSecundarias:
-  - "mantenimiento de pavimentos Estado de México"
+  - "mantenimiento de pavimentos México"
   - "mantenimiento preventivo de estructuras en México"
   - "mantenimiento correctivo de obra civil"
 incluye:
@@ -39,7 +39,7 @@ imagenAlt: "Impermeabilización de una azotea con membrana asfáltica de acabado
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Pavimentos, estructuras y obra civil" }
   - { etiqueta: "Alcance típico", valor: "Preventivo y correctivo" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "mantenimientos-galeria-1.jpg"
     alt: "Rehabilitación de un techo con bóveda de ladrillo y estructura metálica expuesta, con andamio y trabajadores"
@@ -69,8 +69,7 @@ encabezados:
   beneficios: "Beneficios del mantenimiento preventivo"
 ---
 
-Una grieta pequeña en un pavimento cuesta poco. La misma grieta, dos temporadas de lluvias después, cuesta una losa. El mantenimiento de obra civil sirve para llegar a tiempo. Zime lo ejecuta en Melchor Ocampo y el Estado de México.
-
+Una grieta pequeña en un pavimento cuesta poco. La misma grieta, dos temporadas de lluvias después, cuesta una losa. El mantenimiento de obra civil sirve para llegar a tiempo. Zime lo ejecuta en Toda la República Mexicana. 
 Zime atiende pavimentos, estructuras metálicas, muros, losas y obra exterior de empresas e instituciones, y viaja a cualquier punto de la república. Hay dos tipos de intervención. El mantenimiento preventivo se programa: se revisa, se sella, se repinta, se corrige antes de que falle. El correctivo responde a un daño ya existente: bacheo, reparación de juntas, reposición de losas, refuerzo de elementos.
 
 Cada trabajo empieza con un diagnóstico. Se recorre la instalación, se registra lo que se ve y se propone una intervención por prioridad. Así usted decide qué atender ahora y qué puede esperar.

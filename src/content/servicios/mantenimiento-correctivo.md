@@ -1,15 +1,15 @@
 ---
 nombre: "Mantenimiento correctivo"
-h1: "Mantenimiento correctivo en Melchor Ocampo y el Estado de México"
+h1: "Mantenimiento correctivo en toda la República Mexicana"
 orden: 11
-title: "Mantenimiento Correctivo en Melchor Ocampo | Zime"
-metaDescription: "Mantenimiento correctivo para reparar daños en inmuebles y obra civil en Melchor Ocampo y el Estado de México. Diagnóstico y cotización según el alcance."
+title: "Mantenimiento Correctivo en México | Zime"
+metaDescription: "Mantenimiento correctivo para reparar daños en inmuebles y obra civil en Toda la República Mexicana. Diagnóstico y cotización según el alcance."
 descripcionCorta: "Reparación de daños existentes en inmuebles, instalaciones y obra civil."
-keywordPrincipal: "mantenimiento correctivo Melchor Ocampo"
+keywordPrincipal: "mantenimiento correctivo México"
 keywordsSecundarias:
   - "mantenimiento correctivo de inmuebles"
   - "reparación de daños en construcciones"
-  - "mantenimiento correctivo Estado de México"
+  - "mantenimiento correctivo México"
 incluye:
   - "Visita de diagnóstico con registro fotográfico."
   - "Identificación de la causa del daño, no solo del síntoma."
@@ -44,7 +44,7 @@ imagenAlt: "Trabajador con chaleco naranja y arnés sobre un andamio tubular nar
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Inmuebles e instalaciones" }
   - { etiqueta: "Alcance típico", valor: "Reparación de daños existentes" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "mantenimiento-correctivo-galeria-1.jpg"
     alt: "Trabajador con chaleco naranja y arnés sobre un andamio tubular naranja, revisando ductos flexibles plateados y una retícula metálica de plafón" # CONFIRMAR
@@ -60,4 +60,4 @@ borrador: false
 
 Cuando algo ya falló, lo importante es repararlo bien y entender por qué ocurrió. El mantenimiento correctivo de Zime parte de un diagnóstico: se revisa el daño, se encuentra la causa y se propone la reparación.
 
-Atendemos inmuebles residenciales, comerciales e industriales en Melchor Ocampo y el Estado de México. Si el trabajo requiere varias especialidades, como obra civil, plomería, herrería o pintura, se coordinan con un solo responsable.
+Atendemos inmuebles residenciales, comerciales e industriales en Toda la República Mexicana. Si el trabajo requiere varias especialidades, como obra civil, plomería, herrería o pintura, se coordinan con un solo responsable.

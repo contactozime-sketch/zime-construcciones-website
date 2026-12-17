@@ -1,12 +1,12 @@
 // Contenido de /nosotros/. Los [dato pendiente] se reemplazan con datos reales; no inventar cifras.
 export const nosotros = {
-  title: 'Sobre Zime Construcciones | Constructora en Melchor Ocampo',
-  description: 'Quiénes somos, cómo trabajamos y con qué experiencia. Constructora con sede en Melchor Ocampo.',
-  h1: 'Zime Construcciones, constructora en Melchor Ocampo',
+  title: 'Sobre Zime Construcciones | Constructora en toda la República',
+  description: 'Quiénes somos, cómo trabajamos y con qué experiencia. Constructora con cobertura nacional.',
+  h1: 'Zime Construcciones, constructora en toda la República Mexicana',
   // Primer párrafo actual (declaración destacada)
-  intro: 'Zime Construcciones es una empresa mexicana de construcción e infraestructura con sede en Melchor Ocampo, Estado de México. Atiende proyectos en el Estado de México y en toda la república. Ejecuta pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial.',
+  intro: 'Zime Construcciones es una empresa mexicana de construcción e infraestructura con cobertura en toda la República Mexicana. Ejecuta pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial.',
   // Subtítulo del hero: primeras dos frases del párrafo anterior
-  lead: 'Empresa mexicana de construcción e infraestructura con sede en Melchor Ocampo, Estado de México. Atiende proyectos en el Estado de México y en toda la república.',
+  lead: 'Empresa mexicana de construcción e infraestructura con cobertura en toda la República Mexicana.',
   // Alt de las fotos: completar al agregarlas (descripción real de la imagen)
   alt: {
     hero: 'Obra ejecutada por Zime Construcciones',
@@ -14,7 +14,7 @@ export const nosotros = {
   },
   // Del párrafo [dato pendiente: experiencia, año de fundación, quién la dirige, formación o experiencia del equipo, tipo de clientes ...]
   quienes: [
-    { etiqueta: 'Experiencia en el Estado de México', valor: '[dato pendiente]' },
+    { etiqueta: 'Experiencia nacional', valor: '[dato pendiente]' },
     { etiqueta: 'Año de fundación', valor: '[dato pendiente]' },
     { etiqueta: 'Quién la dirige', valor: '[dato pendiente]' },
     { etiqueta: 'Formación o experiencia del equipo', valor: '[dato pendiente]' },
@@ -30,8 +30,8 @@ export const nosotros = {
   equipoNota: '[dato pendiente: personas clave, con foto y cargo, solo con autorización]',
   equipo: [1, 2, 3].map((n) => ({ nombre: '[Nombre]', cargo: '[cargo]', foto: `equipo-${n}` })),
   cobertura: {
-    sede: 'Melchor Ocampo, Estado de México',
-    zonas: ['Estado de México', 'Toda la república'],
+    sede: 'Toda la República Mexicana',
+    zonas: ['México', 'Toda la república'],
     zonasPendiente: '[dato pendiente: estados y zonas de atención]',
   },
   datos: [

@@ -1,13 +1,13 @@
 ---
 nombre: "Naves industriales"
-h1: "Naves industriales en Melchor Ocampo y el Estado de México: construcción y montaje"
+h1: "Naves industriales en toda la República Mexicana: construcción y montaje"
 orden: 4
-title: "Naves Industriales en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Construcción de naves industriales y bodegas en Melchor Ocampo y el Estado de México: cimentación, estructura metálica, cubierta y piso. Cotice."
+title: "Naves Industriales en México | Zime Construcciones"
+metaDescription: "Construcción de naves industriales y bodegas en toda la República Mexicana: cimentación, estructura metálica, cubierta y piso. Cotice."
 descripcionCorta: "Construcción de naves y bodegas: terracería, cimentación, estructura metálica, cubierta de lámina y piso de concreto."
-keywordPrincipal: "naves industriales Melchor Ocampo"
+keywordPrincipal: "naves industriales México"
 keywordsSecundarias:
-  - "construcción de naves industriales Estado de México"
+  - "construcción de naves industriales México"
   - "bodegas industriales"
   - "naves de estructura metálica"
   - "construcción de bodegas en México"
@@ -43,10 +43,10 @@ imagenAlt: "Interior de una nave industrial en construcción con cubierta de est
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Naves, bodegas y ampliaciones" }
   - { etiqueta: "Alcance típico", valor: "De la terracería al piso terminado" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 fichaTecnica:
   - { etiqueta: "Ingeniería", valor: "Zime elabora la ingeniería estructural." }
-  - { etiqueta: "Cobertura", valor: "Melchor Ocampo, Estado de México y toda la república." }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 proceso:
   - titulo: "Revisión del proyecto y del terreno"
     texto: "Se revisan dimensiones, uso de la nave, planos si existen y las condiciones del sitio."
@@ -79,7 +79,7 @@ faq:
 borrador: false
 ---
 
-Una nave industrial reúne varias obras en una: preparar el terreno, cimentar, montar el acero, cubrir y colar el piso. Zime construye naves industriales y bodegas en Melchor Ocampo, el Estado de México y toda la república, y puede encargarse de la obra completa o de las etapas que usted necesite.
+Una nave industrial reúne varias obras en una: preparar el terreno, cimentar, montar el acero, cubrir y colar el piso. Zime construye naves industriales y bodegas en toda la República Mexicana, y puede encargarse de la obra completa o de las etapas que usted necesite.
 
 El diseño de la nave parte del uso que tendrá. La altura libre, la separación entre columnas, la carga del piso y los accesos para maniobra cambian entre una bodega de almacenamiento, un taller y una línea de producción. Por eso conviene definirlos antes de fabricar la estructura.
 

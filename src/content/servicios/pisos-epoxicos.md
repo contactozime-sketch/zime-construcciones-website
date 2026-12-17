@@ -1,13 +1,13 @@
 ---
 nombre: "Pisos epóxicos"
-h1: "Pisos epóxicos en Melchor Ocampo y el Estado de México para naves e industria"
+h1: "Pisos epóxicos en toda la República Mexicana para naves e industria"
 orden: 10
-title: "Pisos Epóxicos en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Pisos epóxicos para naves, bodegas y talleres en Melchor Ocampo y el Estado de México: preparación de la losa, sellado y aplicación. Cotice."
+title: "Pisos Epóxicos en México | Zime Construcciones"
+metaDescription: "Pisos epóxicos para naves, bodegas y talleres en toda la República Mexicana: preparación de la losa, sellado y aplicación. Cotice."
 descripcionCorta: "Recubrimiento epóxico para pisos de naves, bodegas y talleres, con preparación de la losa."
-keywordPrincipal: "pisos epóxicos Melchor Ocampo"
+keywordPrincipal: "pisos epóxicos México"
 keywordsSecundarias:
-  - "pisos epóxicos Estado de México"
+  - "pisos epóxicos México"
   - "piso epóxico industrial"
   - "recubrimiento epóxico para naves industriales"
   - "pisos para bodegas y talleres"
@@ -42,9 +42,9 @@ imagenAlt: "Cuadrilla extendiendo recubrimiento epóxico azul sobre el piso de u
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Naves, bodegas y talleres" }
   - { etiqueta: "Alcance típico", valor: "Preparación, sellado y recubrimiento" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 fichaTecnica:
-  - { etiqueta: "Cobertura", valor: "Melchor Ocampo, Estado de México y toda la república." }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 proceso:
   - titulo: "Revisión de la losa"
     texto: "Se revisa el estado del piso, la humedad, las grietas, las juntas y el uso del área."
@@ -77,7 +77,7 @@ faq:
 borrador: false
 ---
 
-El piso de una nave recibe todo: tránsito, cargas, derrames y limpieza diaria. Zime aplica pisos epóxicos en naves, bodegas y talleres de Melchor Ocampo, el Estado de México y toda la república.
+El piso de una nave recibe todo: tránsito, cargas, derrames y limpieza diaria. Zime aplica pisos epóxicos en naves, bodegas y talleres de toda la República Mexicana
 
 El resultado depende de lo que hay debajo. Antes de recubrir se revisa la losa, se desbasta, se limpia y se atienden grietas y juntas. Un recubrimiento aplicado sobre concreto húmedo, flojo o con polvo termina por desprenderse.
 

@@ -1,13 +1,13 @@
 ---
 nombre: "Pavimentos de concreto"
-h1: "Pavimentos de concreto en Melchor Ocampo y el Estado de México"
+h1: "Pavimentos de concreto en toda la República Mexicana"
 orden: 1
-title: "Pavimentos de Concreto en Melchor Ocampo | Zime"
-metaDescription: "Pavimentos de concreto hidráulico para patios, accesos y vialidades en Melchor Ocampo, el Estado de México y toda la república. Solicite cotización."
+title: "Pavimentos de Concreto en México | Zime"
+metaDescription: "Pavimentos de concreto hidráulico para patios, accesos y vialidades en bToda la República Mexicana. Solicite cotización."
 descripcionCorta: "Patios, accesos y vialidades con base compactada, juntas y curado controlados. Pensados para tránsito pesado."
-keywordPrincipal: "pavimentos de concreto Melchor Ocampo"
+keywordPrincipal: "pavimentos de concreto México"
 keywordsSecundarias:
-  - "pavimentos de concreto Estado de México"
+  - "pavimentos de concreto México"
   - "pavimento de concreto hidráulico en México"
   - "pavimentación con concreto"
   - "pavimento para patios y accesos"
@@ -38,7 +38,7 @@ imagenAlt: "Losa de concreto de gran extensión con cimbra metálica en el borde
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Patios, accesos y vialidades" }
   - { etiqueta: "Alcance típico", valor: "Base, colado, juntas y curado" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "pavimentos-de-concreto-galeria-1.jpg"
     alt: "Piso de concreto recién nivelado dentro de una nave industrial, con un trabajador operando una allanadora y lonas azules cubriendo la estructura"
@@ -66,7 +66,7 @@ encabezados:
   beneficios: "Beneficios del pavimento de concreto hidráulico"
 ---
 
-Zime construye pavimentos de concreto hidráulico para patios de maniobra, accesos, estacionamientos y vialidades en Melchor Ocampo, el Estado de México y toda la república. Un pavimento de concreto dura lo que dura su base, así que el trabajo empieza abajo: el terreno se nivela, se compacta y se verifica antes de colar.
+Zime construye pavimentos de concreto hidráulico para patios de maniobra, accesos, estacionamientos y vialidades en bToda la República Mexicana. Un pavimento de concreto dura lo que dura su base, así que el trabajo empieza abajo: el terreno se nivela, se compacta y se verifica antes de colar.
 
 El concreto se diseña según la carga que va a soportar. Un patio donde maniobran tráileres no pide lo mismo que un estacionamiento de autos. Por eso la resistencia, el espesor y el armado se definen con el uso real del pavimento y se dejan por escrito en la cotización.
 

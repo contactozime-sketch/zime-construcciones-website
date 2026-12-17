@@ -8,7 +8,7 @@ import { esIndexable, fotoIndice, getProyectos, tituloCaso } from '../../lib/pro
 import { site } from '../../data/site';
 
 const title = 'Proyectos de Construcción | Zime Construcciones';
-const description = 'Casos de obra civil, pavimentación y estructura metálica realizados por Zime Construcciones en el Estado de México y otras entidades.';
+const description = 'Casos de obra civil, pavimentación y estructura metálica realizados por Zime Construcciones en toda la República Mexicana.';
 const proyectos = await getProyectos();
 const hero = fotoIndice('hero');
 const og = hero ? (await getImage({ src: hero, width: 1200, height: 630, format: 'jpg', fit: 'cover' })).src : undefined;
@@ -17,7 +17,7 @@ const crumbs = [{ name: 'Inicio', href: '/' }, { name: 'Proyectos' }];
 const noindex = !esIndexable(proyectos);
 
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Proyectos de construcción en el Estado de México', description, url,
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Proyectos de construcción en toda la República Mexicana', description, url,
     ...(proyectos.length && { mainEntity: { '@type': 'ItemList', numberOfItems: proyectos.length,
       itemListElement: proyectos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: tituloCaso(p), url: `${site.url}/proyectos/${p.id}/` })) } }) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({
@@ -25,8 +25,8 @@ const jsonLd = [
 ];
 ---
 <Base title={title} description={description} image={og} jsonLd={jsonLd} noindex={noindex}>
-  <PageHeroImage eyebrow="Proyectos" h1="Proyectos de construcción en el Estado de México"
-    lead="Casos de obra civil y de pavimentación en el Estado de México y otras entidades. Cada uno describe el problema, qué se hizo y el resultado."
+  <PageHeroImage eyebrow="Proyectos" h1="Proyectos de construcción en toda la República Mexicana"
+    lead="Casos de obra civil y de pavimentación en toda la República Mexicana. Cada uno describe el problema, qué se hizo y el resultado."
     imagen={hero} imagenAlt="Obra ejecutada por Zime Construcciones" crumbs={crumbs}
     placeholder="PLACEHOLDER: foto de obra de Zime en src/assets/images/proyectos/hero.jpg (solo visible en desarrollo)" />
 

@@ -1,13 +1,13 @@
 ---
 nombre: "Laminación"
-h1: "Laminación de techos y cubiertas en Melchor Ocampo y el Estado de México"
+h1: "Laminación de techos y cubiertas en toda la República Mexicana"
 orden: 7
-title: "Laminación de Techos en Melchor Ocampo | Zime"
-metaDescription: "Instalación de lámina industrial en techos, cubiertas y muros de naves y edificios en Melchor Ocampo y el Estado de México."
+title: "Laminación de Techos en México | Zime"
+metaDescription: "Instalación de lámina industrial en techos, cubiertas y muros de naves y edificios en toda la República Mexicana."
 descripcionCorta: "Instalación de lámina en techos, cubiertas y muros de naves y edificios."
-keywordPrincipal: "instalación de lámina para techos Melchor Ocampo"
+keywordPrincipal: "instalación de lámina para techos México"
 keywordsSecundarias:
-  - "instalación de lámina para techos Estado de México"
+  - "instalación de lámina para techos México"
 incluye:
   - "Revisión de la estructura de apoyo."
   - "Suministro e instalación de lámina según especificación."
@@ -35,7 +35,7 @@ imagenAlt: "Trabajadores con arnés y casco colocando piezas de canalón sobre u
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Techos, cubiertas y muros" }
   - { etiqueta: "Alcance típico", valor: "Suministro e instalación de lámina" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "laminacion-galeria-1.jpg"
     alt: "Instalador con arnés fijando una hoja de lámina sobre la estructura metálica de una cubierta"
@@ -63,6 +63,6 @@ borrador: false
 
 La lámina cubre la nave, pero el trabajo se juega en los detalles: traslapes, sellos, fijaciones, pendientes y bajadas pluviales. Una cubierta mal fijada se levanta con el primer viento fuerte; una mal sellada gotea donde menos conviene.
 
-Zime instala lámina en naves, bodegas, techumbres y fachadas en Melchor Ocampo, el Estado de México y toda la república. Puede trabajar sobre estructura nueva de su propio montaje o sobre estructura existente, previa revisión de su estado.
+Zime instala lámina en naves, bodegas, techumbres y fachadas en toda la República Mexicana Puede trabajar sobre estructura nueva de su propio montaje o sobre estructura existente, previa revisión de su estado.
 
 Antes de instalar se revisa la pendiente, el espaciamiento de largueros y el sistema de desagüe. Es más barato corregir eso con la estructura descubierta que con la lámina puesta.

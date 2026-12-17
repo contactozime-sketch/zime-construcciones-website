@@ -1,13 +1,13 @@
 ---
 nombre: "Obra civil"
-h1: "Obra civil en Melchor Ocampo y el Estado de México"
+h1: "Obra civil en toda la República Mexicana"
 orden: 6
-title: "Obra Civil en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Obra civil en Melchor Ocampo y el Estado de México: infraestructura, urbanización y edificación. Conozca nuestros servicios y proyectos."
+title: "Obra Civil en México | Zime Construcciones"
+metaDescription: "Obra civil en toda la República Mexicana: infraestructura, urbanización y edificación. Conozca nuestros servicios y proyectos."
 descripcionCorta: "Cimentaciones, muros, drenajes y urbanización. Obra completa o por etapas."
-keywordPrincipal: "obra civil Melchor Ocampo"
+keywordPrincipal: "obra civil México"
 keywordsSecundarias:
-  - "obra civil Estado de México"
+  - "obra civil México"
   - "empresa de obra civil en México"
   - "urbanización"
   - "infraestructura urbana"
@@ -41,7 +41,7 @@ imagenAlt: "Zanja de cimentación con acero de refuerzo vertical y dados armados
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Cimentaciones, drenajes y urbanización" }
   - { etiqueta: "Alcance típico", valor: "Obra completa o por etapas" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "obra-civil-galeria-1.jpg"
     alt: "Zapata cimbrada en madera con armado de acero y placa de anclaje con pernos, protegida con malla de seguridad"
@@ -71,7 +71,7 @@ encabezados:
   beneficios: "Beneficios de contratar la obra civil con una sola empresa"
 ---
 
-Obra civil es todo lo que se construye sobre el terreno y debajo de él: cimentaciones, muros, losas, drenajes, banquetas, guarniciones. Zime es una empresa de obra civil con sede en Melchor Ocampo. Atiende proyectos en el Estado de México y en toda la república, y puede encargarse de una obra completa o de las etapas que usted necesite.
+Obra civil es todo lo que se construye sobre el terreno y debajo de él: cimentaciones, muros, losas, drenajes, banquetas, guarniciones. Zime es una empresa de obra civil con sede en México. Atiende proyectos en México y en toda la república, y puede encargarse de una obra completa o de las etapas que usted necesite.
 
 Cuando el proyecto reúne varias especialidades, la coordinación pesa tanto como la ejecución. La terracería tiene que estar lista antes del colado, el drenaje antes del pavimento, el acero antes de la cubierta. Con una sola contratista a cargo, esa secuencia se programa en conjunto y no entre empresas distintas.
 

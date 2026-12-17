@@ -21,7 +21,7 @@ const organization = {
     ? { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.postalCode, addressCountry: 'MX' }
     : { '@type': 'PostalAddress', addressLocality: site.locality, addressRegion: site.region, addressCountry: 'MX' },
   hasMap: mapsLink,
-  areaServed: [{ '@type': 'City', name: 'Melchor Ocampo' }, { '@type': 'AdministrativeArea', name: 'Estado de México' }, { '@type': 'Country', name: 'México' }], ...(site.social.length && { sameAs: site.social }),
+  areaServed: [{ '@type': 'Country', name: 'México' }], ...(site.social.length && { sameAs: site.social }),
 };
 ---
 <!doctype html>

@@ -1,13 +1,13 @@
 ---
 nombre: "Cancelería de cristal templado"
-h1: "Cancelería de cristal templado en Melchor Ocampo y el Estado de México"
+h1: "Cancelería de cristal templado en toda la República Mexicana"
 orden: 9
-title: "Cancelería de Cristal Templado en Melchor Ocampo | Zime"
-metaDescription: "Cancelería de cristal templado en Melchor Ocampo y el Estado de México: ventanas, puertas, canceles y barandales. Solicite su cotización."
+title: "Cancelería de Cristal Templado en México | Zime"
+metaDescription: "Cancelería de cristal templado en toda la República Mexicana: ventanas, puertas, canceles y barandales. Solicite su cotización."
 descripcionCorta: "Ventanas, puertas, canceles y barandales de cristal templado."
-keywordPrincipal: "cancelería de cristal templado Melchor Ocampo"
+keywordPrincipal: "cancelería de cristal templado México"
 keywordsSecundarias:
-  - "cancelería de cristal templado Estado de México"
+  - "cancelería de cristal templado México"
   - "puertas de cristal templado"
   - "ventanas de cristal templado"
   - "barandales de cristal templado"
@@ -40,10 +40,10 @@ imagenAlt: "Ventanales y puerta de cristal con vista a la ciudad desde un piso a
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Ventanas, puertas, canceles y barandales" }
   - { etiqueta: "Material", valor: "Cristal templado" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 fichaTecnica:
   - { etiqueta: "Cristal", valor: "Templado en todos los casos." }
-  - { etiqueta: "Cobertura", valor: "Melchor Ocampo, Estado de México y toda la república." }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 proceso:
   - titulo: "Contacto y datos básicos"
     texto: "Usted indica qué piezas necesita, medidas aproximadas y ubicación."
@@ -68,7 +68,7 @@ faq:
 borrador: false
 ---
 
-La cancelería de cristal templado cierra, divide y protege un espacio sin quitarle luz. Zime instala ventanas, puertas, canceles y barandales de cristal templado en Melchor Ocampo, el Estado de México y toda la república. En todos los casos se utiliza cristal templado.
+La cancelería de cristal templado cierra, divide y protege un espacio sin quitarle luz. Zime instala ventanas, puertas, canceles y barandales de cristal templado en toda la República Mexicana En todos los casos se utiliza cristal templado.
 
 Las medidas son lo primero. El cristal templado ya no se puede cortar ni perforar una vez fabricado, así que los vanos, los herrajes y la posición de cada pieza se definen antes de producirla.
 

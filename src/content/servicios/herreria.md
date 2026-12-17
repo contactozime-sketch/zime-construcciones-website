@@ -1,15 +1,15 @@
 ---
 nombre: "Herrería"
-h1: "Herrería en Melchor Ocampo y el Estado de México"
+h1: "Herrería en toda la República Mexicana"
 orden: 21
-title: "Herrería en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Herrería para casas, locales y naves en Melchor Ocampo y el Estado de México: portones, rejas, barandales, puertas y estructuras ligeras."
+title: "Herrería en México | Zime Construcciones"
+metaDescription: "Herrería para casas, locales y naves en toda la República Mexicana: portones, rejas, barandales, puertas y estructuras ligeras."
 descripcionCorta: "Portones, rejas, barandales y estructuras ligeras de acero, hechos a la medida."
-keywordPrincipal: "herrería Melchor Ocampo"
+keywordPrincipal: "herrería México"
 keywordsSecundarias:
   - "portones y rejas"
   - "barandales"
-  - "herrería Estado de México"
+  - "herrería México"
   - "herrería a la medida"
 incluye:
   - "Toma de medidas en sitio."
@@ -45,7 +45,7 @@ imagenAlt: "Dos columnas de acero rectangular con placa base soldada y barrenada
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Casas, locales y naves" }
   - { etiqueta: "Alcance típico", valor: "Fabricación e instalación a la medida" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "herreria-galeria-1.jpg"
     alt: "Columna de acero rectangular anclada con pernos a su placa base sobre piso de concreto, junto a un muro de block"
@@ -71,7 +71,7 @@ faq:
 borrador: false
 ---
 
-La herrería es la fabricación de piezas de acero a la medida: portones, puertas, rejas, barandales, escaleras, marquesinas y estructuras ligeras. Zime las fabrica e instala en Melchor Ocampo y el Estado de México, para casas, locales y naves, con soldadura y acabado cuidados.
+La herrería es la fabricación de piezas de acero a la medida: portones, puertas, rejas, barandales, escaleras, marquesinas y estructuras ligeras. Zime las fabrica e instala en toda la República Mexicana, para casas, locales y naves, con soldadura y acabado cuidados.
 
 Una pieza de herrería se juzga por los detalles: que cierre sin rozar, que la soldadura esté limpia, que el anclaje no se mueva. Por eso se mide en el sitio, se fabrica con esas medidas y se protege el acero con pintura anticorrosiva antes de entregarlo.
 

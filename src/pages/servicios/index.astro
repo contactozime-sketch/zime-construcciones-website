@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeroImage from '../../components/PageHeroImage.astro';
 import HeroDatos from '../../components/HeroDatos.astro';
-import ServiceList from '../../components/ServiceList.astro';
+import ServiceAreas from '../../components/ServiceAreas.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { whatsappLink } from '../../data/site';
@@ -10,11 +10,11 @@ import { hasWhatsapp } from '../../lib/contacto';
 import hero from '../../assets/images/servicios/estructura-metalica.jpg';
 const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
 ---
-<Base title="Servicios de Construcción en Melchor Ocampo | Zime" description="Pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial en el Estado de México.">
+<Base title="Servicios de Construcción en toda la República | Zime" description="Pavimentos de concreto, terracerías, estructura metálica, mantenimientos, obra civil, laminación y pintura vial en toda la República Mexicana.">
   <PageHeroImage
     eyebrow="Servicios"
-    h1="Servicios de construcción en Melchor Ocampo y el Estado de México"
-    acento="Estado de México"
+    h1="Servicios de construcción en toda la República Mexicana"
+    acento="República Mexicana"
     lead="Zime Construcciones ejecuta más de veinte tipos de obra y servicios. Puede contratar uno solo o combinarlos en un mismo proyecto. Aquí encuentra qué incluye cada servicio y en qué casos se aplica."
     imagen={hero}
     imagenAlt="Montaje de estructura metálica y cubierta"
@@ -35,14 +35,13 @@ const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden
       items={[
         { etiqueta: 'Tipos de obra', valor: 'Más de 20' },
         { etiqueta: 'Contratación', valor: 'Un servicio o combinados' },
-        { etiqueta: 'Cobertura', valor: 'Estado de México y toda la república' },
-        { etiqueta: 'Oficina', valor: 'Tepotzotlán, Edomex' },
+        { etiqueta: 'Cobertura', valor: 'Toda la República Mexicana' },
       ]}
     />
   </PageHeroImage>
 
   <section class="section">
-    <div class="container-x"><ServiceList servicios={servicios} heading="h2" /></div>
+    <div class="container-x"><ServiceAreas servicios={servicios} heading="h2" /></div>
   </section>
   <CtaBand />
 </Base>

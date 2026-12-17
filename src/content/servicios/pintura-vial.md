@@ -1,13 +1,13 @@
 ---
 nombre: "Pintura vial"
-h1: "Pintura vial y señalización horizontal en Melchor Ocampo y el Estado de México"
+h1: "Pintura vial y señalización horizontal en toda la República Mexicana"
 orden: 8
-title: "Pintura Vial en Melchor Ocampo | Zime Construcciones"
-metaDescription: "Pintura vial y señalización horizontal para carreteras, vialidades y estacionamientos en Melchor Ocampo y el Estado de México."
+title: "Pintura Vial en México | Zime Construcciones"
+metaDescription: "Pintura vial y señalización horizontal para carreteras, vialidades y estacionamientos en toda la República Mexicana."
 descripcionCorta: "Señalización horizontal en vialidades, estacionamientos y patios de maniobra."
-keywordPrincipal: "pintura vial Melchor Ocampo"
+keywordPrincipal: "pintura vial México"
 keywordsSecundarias:
-  - "pintura vial Estado de México"
+  - "pintura vial México"
   - "señalización horizontal en México"
   - "marcado de carreteras"
   - "pintura de estacionamientos"
@@ -35,7 +35,7 @@ imagenAlt: "Franjas amarillas de señalización pintadas sobre pavimento de conc
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Estacionamientos, patios y vialidades" }
   - { etiqueta: "Alcance típico", valor: "Señalización horizontal" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 faq:
   - q: "¿Qué tipo de pintura utilizan?"
     a: "El tipo de pintura se elige según la superficie, el tránsito y el tiempo de duración esperado."
@@ -54,8 +54,7 @@ encabezados:
   beneficios: "Beneficios de una buena pintura vial"
 ---
 
-Las líneas en el piso ordenan el tráfico, delimitan áreas y marcan dónde se puede estacionar o cruzar. Cuando se borran, la operación se desordena y el riesgo sube. Zime aplica pintura vial en Melchor Ocampo y el Estado de México.
-
+Las líneas en el piso ordenan el tráfico, delimitan áreas y marcan dónde se puede estacionar o cruzar. Cuando se borran, la operación se desordena y el riesgo sube. Zime aplica pintura vial en Toda la República Mexicana. 
 También atiende carreteras, vialidades, estacionamientos y patios de maniobra en toda la república. El trabajo parte de un trazo: primero se mide y marca, luego se aplica. La pintura no corrige un mal trazo.
 
 La superficie se limpia antes de pintar. Sobre polvo, grasa o pintura suelta, la nueva capa se desprende pronto. En pavimento nuevo de concreto, se espera el tiempo que el material requiere antes de aplicar.

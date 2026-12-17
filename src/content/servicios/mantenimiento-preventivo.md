@@ -1,15 +1,15 @@
 ---
 nombre: "Mantenimiento preventivo"
-h1: "Mantenimiento preventivo para viviendas en Melchor Ocampo y el Estado de México"
+h1: "Mantenimiento preventivo para viviendas en toda la República Mexicana"
 orden: 12
 title: "Mantenimiento Preventivo | Zime"
-metaDescription: "Mantenimiento preventivo para viviendas en Melchor Ocampo y el Estado de México: revisión periódica para evitar reparaciones mayores. Cotización gratis."
+metaDescription: "Mantenimiento preventivo para viviendas en toda la República Mexicana: revisión periódica para evitar reparaciones mayores. Cotización gratis."
 descripcionCorta: "Revisión periódica de la vivienda para detectar fallas a tiempo y evitar daños mayores."
-keywordPrincipal: "mantenimiento preventivo Melchor Ocampo"
+keywordPrincipal: "mantenimiento preventivo México"
 keywordsSecundarias:
   - "mantenimiento preventivo de casas"
   - "mantenimiento de vivienda"
-  - "mantenimiento preventivo Estado de México"
+  - "mantenimiento preventivo México"
   - "programa de mantenimiento para casas"
 incluye:
   - "Revisión general de la vivienda con registro fotográfico."
@@ -46,7 +46,7 @@ imagenAlt: "Dos tanques cilíndricos metálicos de almacenamiento en exterior, c
 datosClave:
   - { etiqueta: "Tipo de proyecto", valor: "Viviendas" }
   - { etiqueta: "Alcance típico", valor: "Revisión periódica y pendientes" }
-  - { etiqueta: "Cobertura", valor: "Estado de México y toda la república" }
+  - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 galeria:
   - archivo: "mantenimiento-preventivo-galeria-1.jpg"
     alt: "Dos tanques cilíndricos metálicos de almacenamiento en exterior, con barandales y escaleras de seguridad amarillos y negros, sobre piso de grava" # CONFIRMAR
@@ -72,4 +72,4 @@ Una gotera pequeña o una grieta fina cuestan poco hoy y mucho después. El mant
 
 Zime revisa su vivienda, registra lo encontrado con fotos, ordena los pendientes por prioridad y ejecuta los trabajos que usted autorice. Así sabe en qué estado está su casa y qué conviene hacer primero. También puede acordar un programa de visitas periódicas para que el cuidado sea constante y no dependa de cuándo se descompone algo.
 
-Atendemos casas, departamentos y residencias en Melchor Ocampo y el Estado de México. Si su vivienda ya tiene daños, el preventivo y el correctivo se combinan en un mismo plan.
+Atendemos casas, departamentos y residencias en Toda la República Mexicana. Si su vivienda ya tiene daños, el preventivo y el correctivo se combinan en un mismo plan.

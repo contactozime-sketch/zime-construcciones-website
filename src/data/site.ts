@@ -7,14 +7,12 @@ export const site = {
   email: 'contacto@zimeconstrucciones.com.mx',
   phone: '55 4571 5557',
   whatsapp: '525545715557', // formato 52XXXXXXXXXX
-  address: {
-    street: 'Calle Dolores s/n, local 10, Visitación', city: 'Melchor Ocampo', state: 'Estado de México', postalCode: '54890',
-  } as null | {
+  address: null as null | {
     street: string; city: string; state: string; postalCode: string;
   }, // null = sin dirección pública
-  areaServed: ['Melchor Ocampo', 'Estado de México', 'México'], // sede y cobertura
-  locality: 'Melchor Ocampo',
-  region: 'Estado de México',
+  areaServed: ['México'], // cobertura nacional
+  locality: 'México',
+  region: 'República Mexicana',
   horario: '[dato pendiente]', // horario de atención
   avisoPrivacidad: false, // true al publicar el texto (renombrar src/pages/_aviso-de-privacidad.astro)
   social: [] as string[],
