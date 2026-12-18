@@ -39,7 +39,10 @@ datosClave:
   - { etiqueta: "Alcance típico", valor: "Fabricación, transporte y montaje" }
   - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 fichaTecnica:
-  - { etiqueta: "Protección", valor: "Recubrimiento anticorrosivo y pintura, según el ambiente de la obra." }
+  - {
+      etiqueta: "Protección",
+      valor: "Recubrimiento anticorrosivo y pintura, según el ambiente de la obra.",
+    }
   - { etiqueta: "Montaje", valor: "Con grúa o equipo según el caso." }
   - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
 proceso:
@@ -60,6 +63,8 @@ galeria:
     alt: "Interior de una nave industrial con cubierta de estructura metálica, andamios y personal con chalecos y cascos"
   - archivo: "estructura-metalica-galeria-4.jpg"
     alt: "Armaduras metálicas de una nave en trabajos nocturnos, con una plataforma elevadora y cuadrilla con equipo de seguridad"
+  - archivo: "estructura-metalica-galeria-5.jpg"
+    alt: "Izado de una columna metálica blanca con grúa telescópica roja sobre camión SANY, junto a una trabe blanca en el piso" # CONFIRMAR
 faq:
   - q: "¿Zime elabora el proyecto estructural?"
     a: "Sí, Zime elabora la ingeniería estructural. Si usted ya cuenta con planos y memoria de cálculo, se fabrica y monta sobre ese proyecto."

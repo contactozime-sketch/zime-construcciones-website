@@ -1,6 +1,5 @@
 ---
 import fs from "node:fs";
-// El video se activa solo si los archivos existen en public/media/hero/
 const has = (f: string) =>
   fs.existsSync(new URL(`../../../public/media/hero/${f}`, import.meta.url));
 const video = {
@@ -17,7 +16,6 @@ const showPlaceholder = import.meta.env.DEV && !hasVideo;
   class="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden bg-surface-dark text-text-on-dark"
   aria-labelledby="hero-title"
 >
-  <!-- Poster (elemento LCP) -->
   <picture>
     <source media="(max-width: 768px)" srcset="/media/hero/poster-mobile.jpg" />
     <img
@@ -48,10 +46,8 @@ const showPlaceholder = import.meta.env.DEV && !hasVideo;
     ></video>
   )}
 
-  <!-- Textura de plano -->
   <div class="bg-blueprint absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <!-- Overlay: lateral para el texto + inferior para la franja de confianza -->
   <div
     class="absolute inset-0 -z-10 bg-linear-to-r from-surface-dark/95 via-surface-dark/75 to-surface-dark/30"
     aria-hidden="true"
@@ -65,7 +61,6 @@ const showPlaceholder = import.meta.env.DEV && !hasVideo;
     aria-hidden="true"
   ></div>
 
-  <!-- Marcas de registro en esquinas -->
   <span
     class="pointer-events-none absolute right-6 top-24 hidden h-10 w-10 border-r-2 border-t-2 border-brand-primary/70 md:block"
     aria-hidden="true"
@@ -91,10 +86,10 @@ const showPlaceholder = import.meta.env.DEV && !hasVideo;
       class="reveal mt-6 max-w-2xl text-lg text-text-on-dark/85 sm:text-xl"
       style="--reveal-delay:160ms"
     >
-      Zime Construcciones ejecuta terracerías,
-      pavimentos de concreto, estructura metálica y obra civil para empresas e
-      instituciones en toda la República Mexicana. Usted nos
-      describe la obra; nosotros le entregamos un alcance claro por escrito.
+      Zime Construcciones ejecuta terracerías, pavimentos de concreto,
+      estructura metálica y obra civil para empresas e instituciones en toda la
+      República Mexicana. Usted nos describe la obra; nosotros le entregamos un
+      alcance claro por escrito.
     </p>
     <div
       class="reveal mt-9 flex flex-col gap-3 sm:flex-row"
@@ -150,7 +145,6 @@ const showPlaceholder = import.meta.env.DEV && !hasVideo;
 </style>
 
 <script>
-  // Carga del video diferida: no compite con el LCP y respeta movimiento reducido, ahorro de datos y redes lentas.
   const v = document.getElementById("hero-video") as HTMLVideoElement | null;
   if (v) {
     const conn = (navigator as any).connection;

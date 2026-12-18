@@ -8,7 +8,7 @@ interface Props {
   placeholders?: boolean;
 }
 const { items, nombre, resolver = imagenDe, placeholders = true } = Astro.props;
-const MAX = 5;
+const MAX = 10;
 const reales = await Promise.all(
   items.slice(0, MAX).map(async (it) => {
     const src = resolver(it.archivo);
@@ -34,7 +34,9 @@ const spanSets: Record<number, string[]> = {
   4: ["col-span-2 row-span-2", "", "", "col-span-2"],
   5: ["col-span-2 row-span-2", "", "", "", ""],
 };
-const spans = spanSets[slots];
+const spans =
+  spanSets[slots] ??
+  ["col-span-2 row-span-2", ...Array.from({ length: slots - 1 }, () => "")];
 ---
 
 <ul class="mt-8 grid auto-rows-36 grid-cols-2 gap-3 md:auto-rows-44 md:grid-cols-4">

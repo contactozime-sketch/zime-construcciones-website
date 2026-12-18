@@ -2,19 +2,20 @@
 nombre: "Pintura vial"
 h1: "Pintura vial y señalización horizontal en toda la República Mexicana"
 orden: 8
-title: "Pintura Vial en México | Zime Construcciones"
-metaDescription: "Pintura vial y señalización horizontal para carreteras, vialidades y estacionamientos en toda la República Mexicana."
-descripcionCorta: "Señalización horizontal en vialidades, estacionamientos y patios de maniobra."
+title: "Pintura Vial en México | Zime"
+metaDescription: "Pintura vial y señalización horizontal para carreteras, vialidades, estacionamientos y reductores de velocidad en toda la República Mexicana."
+descripcionCorta: "Señalización horizontal en vialidades, estacionamientos, patios de maniobra y reductores de velocidad."
 keywordPrincipal: "pintura vial México"
 keywordsSecundarias:
-  - "pintura vial México"
   - "señalización horizontal en México"
   - "marcado de carreteras"
   - "pintura de estacionamientos"
+  - "pintura de reductores de velocidad"
 incluye:
   - "Levantamiento y trazo según el plano o el criterio de uso."
   - "Limpieza de la superficie."
   - "Aplicación de líneas, cajones, flechas, pasos peatonales y leyendas."
+  - "Pintura de reductores de velocidad y topes en franjas amarillas y negras." # CONFIRMAR
   - "Delimitación de áreas de carga, zonas peatonales y rutas de evacuación."
   - "Pintura de topes y guarniciones."
   - "Repintado de señalización existente."
@@ -31,11 +32,24 @@ ctaTexto: "Díganos qué superficie hay que marcar y si es repintado o trazo nue
 ctaBoton: "Solicitar cotización"
 relacionados:
   - "mantenimientos"
-imagenAlt: "Franjas amarillas de señalización pintadas sobre pavimento de concreto, con poste amarillo y conos naranjas"
+imagenPosicion: "50% 60%"
+imagenAlt: "Reductor de velocidad pintado en franjas amarillas y negras, con poste amarillo y conos naranjas junto a un contenedor de basura"
 datosClave:
-  - { etiqueta: "Tipo de proyecto", valor: "Estacionamientos, patios y vialidades" }
+  - {
+      etiqueta: "Tipo de proyecto",
+      valor: "Estacionamientos, patios y vialidades",
+    }
   - { etiqueta: "Alcance típico", valor: "Señalización horizontal" }
   - { etiqueta: "Cobertura", valor: "Toda la República Mexicana" }
+galeria:
+  - archivo: "pintura-vial-galeria-1.jpg"
+    alt: "Reductor de velocidad de concreto pintado en franjas amarillas y negras, con una puerta roja y bancas metálicas al fondo" # CONFIRMAR
+  - archivo: "pintura-vial-galeria-2.jpg"
+    alt: "Reductor de velocidad pintado en franjas amarillas y negras, con poste amarillo y conos naranjas junto a un contenedor de basura" # CONFIRMAR
+  - archivo: "pintura-vial-galeria-3.jpg"
+    alt: "Cajones de estacionamiento marcados con líneas amarillas sobre concreto, con guarnición pintada en franjas amarillas y negras junto a una malla ciclónica" # CONFIRMAR
+  - archivo: "pintura-vial-galeria-4.jpg"
+    alt: "Aplicación nocturna de franjas amarillas y negras sobre un reductor de velocidad, delimitadas con cinta azul de enmascarar" # CONFIRMAR
 faq:
   - q: "¿Qué tipo de pintura utilizan?"
     a: "El tipo de pintura se elige según la superficie, el tránsito y el tiempo de duración esperado."
@@ -47,6 +61,8 @@ faq:
     a: "Sí. Los permisos necesarios se revisan antes de cotizar. En estacionamientos, patios y vialidades internas, trabajamos con acuerdo previo de acceso."
   - q: "¿Cada cuánto se debe repintar?"
     a: "Depende del volumen de tránsito, del clima y del tipo de pintura. Las zonas de giro y frenado se desgastan antes. Una revisión periódica permite repintar solo lo necesario."
+  - q: "¿Pintan reductores de velocidad y topes?"
+    a: "Sí. Se pintan en franjas amarillas y negras para que se vean de día y de noche. Se define el tamaño y la cantidad según la superficie." # CONFIRMAR
 borrador: false
 encabezados:
   incluye: "Qué incluye la señalización horizontal"
@@ -54,7 +70,8 @@ encabezados:
   beneficios: "Beneficios de una buena pintura vial"
 ---
 
-Las líneas en el piso ordenan el tráfico, delimitan áreas y marcan dónde se puede estacionar o cruzar. Cuando se borran, la operación se desordena y el riesgo sube. Zime aplica pintura vial en Toda la República Mexicana. 
-También atiende carreteras, vialidades, estacionamientos y patios de maniobra en toda la república. El trabajo parte de un trazo: primero se mide y marca, luego se aplica. La pintura no corrige un mal trazo.
+Las líneas en el piso ordenan el tráfico, delimitan áreas y marcan dónde se puede estacionar o cruzar. Cuando se borran, la operación se desordena y el riesgo sube. Zime aplica pintura vial en toda la República Mexicana: carreteras, vialidades, estacionamientos, patios de maniobra y reductores de velocidad.
+
+El trabajo parte de un trazo: primero se mide y se marca, luego se aplica. La pintura no corrige un mal trazo. En reductores y topes, las franjas amarillas y negras se colocan con cinta de enmascarar para que los bordes queden limpios y la señal se distinga desde lejos.
 
 La superficie se limpia antes de pintar. Sobre polvo, grasa o pintura suelta, la nueva capa se desprende pronto. En pavimento nuevo de concreto, se espera el tiempo que el material requiere antes de aplicar.
