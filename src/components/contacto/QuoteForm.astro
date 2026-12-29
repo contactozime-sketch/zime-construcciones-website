@@ -1,9 +1,8 @@
 ---
 // Formulario de cotización (solo datos, sin archivos). Endpoint: Formspree vía PUBLIC_FORMSPREE_ID (nunca en el código).
-// Sin ID: en producción muestra solo WhatsApp y correo; en desarrollo muestra el formulario con un aviso.
+// Sin ID: muestra el formulario con un aviso en desarrollo y un envío bloqueado con mensaje claro.
 import { getCollection } from "astro:content";
-import { site, whatsappLink } from "../../data/site";
-import { hasWhatsapp } from "../../lib/contacto";
+import { site } from "../../data/site";
 interface Props {
   compact?: boolean;
 }
@@ -13,7 +12,6 @@ const servicios = (await getCollection("servicios")).sort(
 );
 const formId = import.meta.env.PUBLIC_FORMSPREE_ID;
 const action = formId ? `https://formspree.io/f/${formId}` : "";
-const showForm = Boolean(formId) || import.meta.env.DEV;
 
 type F = {
   name: string;
@@ -71,8 +69,7 @@ const campos: F[] = [
 ---
 
 <div id="cotizar" class="scroll-mt-24">
-  {showForm ? (
-    <form
+  <form
       id="quote-form"
       method="POST"
       action={action}
@@ -194,37 +191,13 @@ const campos: F[] = [
           class="text-sm font-semibold"
         ></p>
       </div>
-      {!formId && (
+      {!formId && import.meta.env.DEV && (
         <p class="mt-4 rounded-sm border border-dashed border-warning bg-warning-bg px-3 py-2 text-xs text-warning">
           Pendiente: definir PUBLIC_FORMSPREE_ID en .env para activar el envío.
           (solo visible en desarrollo)
         </p>
       )}
-    </form>
-  ) : (
-    <div class="on-light rounded-lg bg-surface p-6 text-text sm:p-8">
-      <h2 class="text-2xl sm:text-3xl">Solicitar cotización</h2>
-      <p class="mt-2 text-text-muted">
-        Escríbanos y le respondemos con una cotización según el alcance.
-      </p>
-      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-        {hasWhatsapp && (
-          <a
-            href={whatsappLink()}
-            data-wa
-            target="_blank"
-            rel="noopener"
-            class="btn btn-dark"
-          >
-            Escribir por WhatsApp
-          </a>
-        )}
-        <a href={`mailto:${site.email}`} data-mail class="btn btn-outline-dark">
-          Enviar correo
-        </a>
-      </div>
-    </div>
-  )}
+  </form>
 </div>
 
 <script>
