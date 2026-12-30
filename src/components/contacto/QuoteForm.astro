@@ -201,6 +201,12 @@ const campos: F[] = [
 </div>
 
 <script>
+  declare global {
+    interface Window {
+      gtag: (...args: unknown[]) => void;
+    }
+  }
+
   const form = document.getElementById("quote-form") as HTMLFormElement | null;
   if (form) {
     // Precarga del servicio desde ?servicio=<slug>
@@ -281,6 +287,9 @@ const campos: F[] = [
         });
         if (!r.ok) throw new Error();
         form.reset();
+        window.gtag("event", "conversion", {
+          send_to: "AW-18648728482/pHP1CP2v_9cdEKKHtLxF",
+        });
         setStatus(
           "Gracias. Recibimos su solicitud y le responderemos pronto.",
           "text-success",
